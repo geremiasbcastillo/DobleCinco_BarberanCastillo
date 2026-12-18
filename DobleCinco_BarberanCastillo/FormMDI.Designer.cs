@@ -1,4 +1,4 @@
-﻿
+
 namespace DobleCinco_BarberanCastillo
 {
     partial class FormMDI
@@ -49,130 +49,145 @@ namespace DobleCinco_BarberanCastillo
             // 
             menuStrip1.BackColor = Color.LightGreen;
             menuStrip1.Dock = DockStyle.Left;
+            menuStrip1.Font = new Font("Segoe UI", 10.5F);
             menuStrip1.Items.AddRange(new ToolStripItem[] { TSTB_Nombre, TSTB_Rol, usuarioToolStripMenuItem, productosToolStripMenuItem, ventasToolStripMenuItem, ReportesToolStripMenuItem, RProductoToolStripMenuItem, RVentasToolStripMenuItem, cerrarSesionToolStripMenuItem, backUpToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(144, 456);
+            menuStrip1.Padding = new Padding(8, 10, 8, 10);
+            menuStrip1.Size = new Size(214, 760);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
             // TSTB_Nombre
             // 
-            TSTB_Nombre.BackColor = Color.PaleGreen;
+            TSTB_Nombre.BackColor = Color.FromArgb(214, 236, 220);
+            TSTB_Nombre.BorderStyle = BorderStyle.None;
+            TSTB_Nombre.Font = new Font("Segoe UI Semibold", 11.5F);
+            TSTB_Nombre.ForeColor = Color.FromArgb(20, 70, 40);
+            TSTB_Nombre.Margin = new Padding(0, 12, 0, 2);
             TSTB_Nombre.Name = "TSTB_Nombre";
-            TSTB_Nombre.Size = new Size(119, 23);
+            TSTB_Nombre.ReadOnly = true;
+            TSTB_Nombre.Size = new Size(196, 21);
             TSTB_Nombre.TextBoxTextAlign = HorizontalAlignment.Center;
             // 
             // TSTB_Rol
             // 
-            TSTB_Rol.BackColor = Color.PaleGreen;
+            TSTB_Rol.BackColor = Color.FromArgb(214, 236, 220);
+            TSTB_Rol.BorderStyle = BorderStyle.None;
+            TSTB_Rol.Font = new Font("Segoe UI", 9.5F);
+            TSTB_Rol.ForeColor = Color.FromArgb(34, 139, 70);
+            TSTB_Rol.Margin = new Padding(0, 0, 0, 32);
             TSTB_Rol.Name = "TSTB_Rol";
-            TSTB_Rol.Size = new Size(119, 23);
+            TSTB_Rol.ReadOnly = true;
+            TSTB_Rol.Size = new Size(196, 17);
             TSTB_Rol.TextBoxTextAlign = HorizontalAlignment.Center;
             // 
             // usuarioToolStripMenuItem
             // 
-            usuarioToolStripMenuItem.BackColor = Color.LightGreen;
+            usuarioToolStripMenuItem.AutoSize = false;
             usuarioToolStripMenuItem.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            usuarioToolStripMenuItem.Font = new Font("Segoe UI", 11F);
-            usuarioToolStripMenuItem.ForeColor = SystemColors.ActiveCaptionText;
-            usuarioToolStripMenuItem.ImageAlign = ContentAlignment.TopRight;
-            usuarioToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            usuarioToolStripMenuItem.Margin = new Padding(0, 70, 0, 0);
+            usuarioToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
             usuarioToolStripMenuItem.MergeIndex = 0;
             usuarioToolStripMenuItem.Name = "usuarioToolStripMenuItem";
-            usuarioToolStripMenuItem.Padding = new Padding(0);
-            usuarioToolStripMenuItem.Size = new Size(121, 24);
-            usuarioToolStripMenuItem.Text = "Usuario";
-            usuarioToolStripMenuItem.TextImageRelation = TextImageRelation.TextBeforeImage;
+            usuarioToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            usuarioToolStripMenuItem.Size = new Size(196, 40);
+            usuarioToolStripMenuItem.Text = "Usuarios";
+            usuarioToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             usuarioToolStripMenuItem.Click += usuarioToolStripMenuItem_Click;
             // 
             // productosToolStripMenuItem
             // 
-            productosToolStripMenuItem.BackColor = Color.LightGreen;
-            productosToolStripMenuItem.Font = new Font("Segoe UI", 11F);
-            productosToolStripMenuItem.ForeColor = SystemColors.ActiveCaptionText;
-            productosToolStripMenuItem.Margin = new Padding(0, 15, 0, 0);
+            productosToolStripMenuItem.AutoSize = false;
+            productosToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
             productosToolStripMenuItem.Name = "productosToolStripMenuItem";
-            productosToolStripMenuItem.Size = new Size(121, 24);
+            productosToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            productosToolStripMenuItem.Size = new Size(196, 40);
             productosToolStripMenuItem.Text = "Productos";
+            productosToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             productosToolStripMenuItem.Click += productosToolStripMenuItem_Click;
             // 
             // ventasToolStripMenuItem
             // 
-            ventasToolStripMenuItem.BackColor = Color.LightGreen;
-            ventasToolStripMenuItem.Font = new Font("Segoe UI", 11F);
-            ventasToolStripMenuItem.ForeColor = SystemColors.ActiveCaptionText;
-            ventasToolStripMenuItem.Margin = new Padding(0, 15, 0, 0);
+            ventasToolStripMenuItem.AutoSize = false;
+            ventasToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
             ventasToolStripMenuItem.Name = "ventasToolStripMenuItem";
-            ventasToolStripMenuItem.Size = new Size(121, 24);
+            ventasToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            ventasToolStripMenuItem.Size = new Size(196, 40);
             ventasToolStripMenuItem.Text = "Ventas";
+            ventasToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             ventasToolStripMenuItem.Click += ventasToolStripMenuItem_Click;
             // 
             // ReportesToolStripMenuItem
             // 
-            ReportesToolStripMenuItem.BackColor = Color.LightGreen;
-            ReportesToolStripMenuItem.Font = new Font("Segoe UI", 11F);
-            ReportesToolStripMenuItem.ForeColor = SystemColors.ActiveCaptionText;
-            ReportesToolStripMenuItem.Margin = new Padding(0, 15, 0, 0);
+            ReportesToolStripMenuItem.AutoSize = false;
+            ReportesToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
             ReportesToolStripMenuItem.MergeAction = MergeAction.Remove;
             ReportesToolStripMenuItem.Name = "ReportesToolStripMenuItem";
-            ReportesToolStripMenuItem.Size = new Size(121, 24);
+            ReportesToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            ReportesToolStripMenuItem.Size = new Size(196, 40);
             ReportesToolStripMenuItem.Text = "Reportes";
+            ReportesToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             ReportesToolStripMenuItem.Click += ReportesToolStripMenuItem_Click;
             // 
             // RProductoToolStripMenuItem
             // 
-            RProductoToolStripMenuItem.BackColor = Color.LightGreen;
-            RProductoToolStripMenuItem.Font = new Font("Segoe UI", 11F);
-            RProductoToolStripMenuItem.ForeColor = SystemColors.ActiveCaptionText;
-            RProductoToolStripMenuItem.Margin = new Padding(0, 15, 0, 0);
+            RProductoToolStripMenuItem.AutoSize = false;
+            RProductoToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
             RProductoToolStripMenuItem.Name = "RProductoToolStripMenuItem";
-            RProductoToolStripMenuItem.Size = new Size(131, 24);
-            RProductoToolStripMenuItem.Text = "Reporte Producto";
+            RProductoToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            RProductoToolStripMenuItem.Size = new Size(196, 40);
+            RProductoToolStripMenuItem.Text = "Reporte Productos";
+            RProductoToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             RProductoToolStripMenuItem.Click += RProductoToolStripMenuItem_Click;
             // 
             // RVentasToolStripMenuItem
             // 
-            RVentasToolStripMenuItem.BackColor = Color.LightGreen;
-            RVentasToolStripMenuItem.Font = new Font("Segoe UI", 11F);
-            RVentasToolStripMenuItem.ForeColor = SystemColors.ActiveCaptionText;
-            RVentasToolStripMenuItem.Margin = new Padding(0, 15, 0, 0);
+            RVentasToolStripMenuItem.AutoSize = false;
+            RVentasToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
             RVentasToolStripMenuItem.Name = "RVentasToolStripMenuItem";
-            RVentasToolStripMenuItem.Size = new Size(121, 24);
-            RVentasToolStripMenuItem.Text = "Reporte ventas";
+            RVentasToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            RVentasToolStripMenuItem.Size = new Size(196, 40);
+            RVentasToolStripMenuItem.Text = "Reporte Ventas";
+            RVentasToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             RVentasToolStripMenuItem.Click += RVentasToolStripMenuItem_Click;
             // 
             // cerrarSesionToolStripMenuItem
             // 
             cerrarSesionToolStripMenuItem.Alignment = ToolStripItemAlignment.Right;
-            cerrarSesionToolStripMenuItem.Font = new Font("Segoe UI", 11F);
+            cerrarSesionToolStripMenuItem.AutoSize = false;
             cerrarSesionToolStripMenuItem.Image = Properties.Resources.salida;
-            cerrarSesionToolStripMenuItem.Margin = new Padding(0, 0, 0, 10);
+            cerrarSesionToolStripMenuItem.ImageAlign = ContentAlignment.MiddleLeft;
+            cerrarSesionToolStripMenuItem.Margin = new Padding(0, 0, 0, 6);
             cerrarSesionToolStripMenuItem.Name = "cerrarSesionToolStripMenuItem";
-            cerrarSesionToolStripMenuItem.Size = new Size(121, 24);
-            cerrarSesionToolStripMenuItem.Text = "Cerrar Sesion";
+            cerrarSesionToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            cerrarSesionToolStripMenuItem.Size = new Size(196, 40);
+            cerrarSesionToolStripMenuItem.Text = "Cerrar Sesión";
+            cerrarSesionToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             cerrarSesionToolStripMenuItem.Click += cerrarSesionToolStripMenuItem_Click;
             // 
             // backUpToolStripMenuItem
             // 
-            backUpToolStripMenuItem.Font = new Font("Segoe UI", 11F);
-            backUpToolStripMenuItem.Margin = new Padding(0, 15, 0, 0);
+            backUpToolStripMenuItem.AutoSize = false;
+            backUpToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
             backUpToolStripMenuItem.Name = "backUpToolStripMenuItem";
-            backUpToolStripMenuItem.Size = new Size(121, 24);
+            backUpToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            backUpToolStripMenuItem.Size = new Size(196, 40);
             backUpToolStripMenuItem.Text = "Back Up";
+            backUpToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             backUpToolStripMenuItem.Click += backUpToolStripMenuItem_Click;
             // 
             // FormMDI
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(909, 456);
+            ClientSize = new Size(1280, 760);
             Controls.Add(menuStrip1);
             IsMdiContainer = true;
             MainMenuStrip = menuStrip1;
             Name = "FormMDI";
-            Text = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Doble Cinco";
+            WindowState = FormWindowState.Maximized;
             Load += FormMDI_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

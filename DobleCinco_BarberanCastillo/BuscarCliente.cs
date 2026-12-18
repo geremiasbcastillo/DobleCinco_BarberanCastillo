@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
@@ -21,7 +21,7 @@ namespace DobleCinco_BarberanCastillo
 
         public BuscarCliente(string filtro)
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
             this.filtro = filtro;
         }
 

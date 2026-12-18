@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
@@ -15,12 +15,10 @@ namespace DobleCinco_BarberanCastillo
     public partial class Producto : Form
     {
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
-        private Image imagenInicialProducto;
         public Producto()
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
             BProducto_agregar.Click += BProducto_agregar_Click;
-            BAgregarImagen.Click += BAgregarImagen_Click;
             button1.Click += button1_Click;
             BLimpiar.Click += BLimpiar_Click;
         }
@@ -35,7 +33,6 @@ namespace DobleCinco_BarberanCastillo
                     descripcion_producto, 
                     precio_producto, 
                     cantidad_producto, 
-                    imagen_producto, 
                     id_categoria, 
                     id_estado
                     FROM producto WHERE id_estado = 1";
@@ -95,15 +92,6 @@ namespace DobleCinco_BarberanCastillo
                 };
                 dataGridView1.Columns.Add(colStock);
 
-                // Imagen (columna especial)
-                var colImagen = new DataGridViewImageColumn
-                {
-                    HeaderText = "Imagen",
-                    Name = "Imagen",
-                    ImageLayout = DataGridViewImageCellLayout.Zoom
-                };
-                dataGridView1.Columns.Add(colImagen);
-
                 // Categoría
                 var colCategoria = new DataGridViewTextBoxColumn
                 {
@@ -123,31 +111,16 @@ namespace DobleCinco_BarberanCastillo
                 };
                 dataGridView1.Columns.Add(colEstado);
 
-                // Cargar filas y las imágenes
+                // Cargar filas
                 dataGridView1.Rows.Clear();
                 foreach (DataRow row in dt.Rows)
                 {
-                    object imagenObj = null;
-                    string ruta = row["imagen_producto"]?.ToString();
-                    if (!string.IsNullOrEmpty(ruta))
-                    {
-                        string rutaCompleta = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ruta);
-                        if (File.Exists(rutaCompleta))
-                        {
-                            using (var imgTemp = Image.FromFile(rutaCompleta))
-                            {
-                                imagenObj = new Bitmap(imgTemp);
-                            }
-                        }
-                    }
-
                     dataGridView1.Rows.Add(
                         row["id_producto"],
                         row["nombre_producto"],
                         row["descripcion_producto"],
                         row["precio_producto"],
                         row["cantidad_producto"],
-                        imagenObj,
                         row["id_categoria"],
                         row["id_estado"]
                     );
@@ -179,7 +152,6 @@ namespace DobleCinco_BarberanCastillo
             CBCategoria.SelectedIndex = -1;
 
             CargarProductos();
-            imagenInicialProducto = PBproducto_imagen.Image; // Guarda la imagen inicial
         }
 
         private void TBStockMinimo_KeyPress(object sender, KeyPressEventArgs e)
@@ -233,8 +205,6 @@ namespace DobleCinco_BarberanCastillo
 
         }
 
-        private string rutaImagenProducto = "";
-
 
 
         private void BProducto_agregar_Click(object sender, EventArgs e)
@@ -244,10 +214,9 @@ namespace DobleCinco_BarberanCastillo
                 string.IsNullOrWhiteSpace(TBDescripcion.Text) ||
                 string.IsNullOrWhiteSpace(TBVenta.Text) ||
                 string.IsNullOrWhiteSpace(TBStock.Text) ||
-                CBCategoria.SelectedItem == null ||
-                PBproducto_imagen.Image == null)
+                CBCategoria.SelectedItem == null)
             {
-                MessageBox.Show("Todos los campos son obligatorios y debe seleccionar una imagen.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Todos los campos son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -259,26 +228,17 @@ namespace DobleCinco_BarberanCastillo
                 return;
             }
 
-            // Guardar la imagen en una carpeta local y obtener la ruta relativa
-            string nombreArchivo = Guid.NewGuid().ToString() + Path.GetExtension(rutaImagenProducto);
-            string carpetaDestino = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ImagenesProductos");
-            Directory.CreateDirectory(carpetaDestino);
-            string rutaDestino = Path.Combine(carpetaDestino, nombreArchivo);
-            PBproducto_imagen.Image.Save(rutaDestino);
-            string rutaRelativa = "ImagenesProductos\\" + nombreArchivo;
-
             using (var conn = new System.Data.SqlClient.SqlConnection(connectionString))
             {
                 string query = @"INSERT INTO producto 
                     (descripcion_producto, nombre_producto, precio_producto, cantidad_producto, imagen_producto, id_estado, id_categoria)
-                    VALUES (@Descripcion, @Nombre, @Precio, @Cantidad, @Imagen, @Estado, @Categoria)";
+                    VALUES (@Descripcion, @Nombre, @Precio, @Cantidad, '', @Estado, @Categoria)"; // imagen_producto es NOT NULL en la BD: se guarda vacía
                 using (var cmd = new System.Data.SqlClient.SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@Descripcion", TBDescripcion.Text);
                     cmd.Parameters.AddWithValue("@Nombre", TBNombre.Text);
                     cmd.Parameters.AddWithValue("@Precio", double.Parse(TBVenta.Text.Replace(',', '.')));
                     cmd.Parameters.AddWithValue("@Cantidad", int.Parse(TBStock.Text));
-                    cmd.Parameters.AddWithValue("@Imagen", rutaRelativa);
                     cmd.Parameters.AddWithValue("@Estado", 1); // Alta lógica
                     cmd.Parameters.AddWithValue("@Categoria", idCategoria);
 
@@ -295,8 +255,6 @@ namespace DobleCinco_BarberanCastillo
                         TBVenta.Clear();
                         TBStock.Clear();
                         CBCategoria.SelectedIndex = -1;
-                        PBproducto_imagen.Image = imagenInicialProducto; // Restaura la imagen inicial
-                        rutaImagenProducto = "";
 
                         CargarProductos(); // Actualiza la grilla después de agregar
                     }
@@ -313,19 +271,6 @@ namespace DobleCinco_BarberanCastillo
         private void TBStockMinimo_TextChanged(object sender, EventArgs e)
         {
 
-        }
-
-        private void BAgregarImagen_Click(object sender, EventArgs e)
-        {
-            using (OpenFileDialog ofd = new OpenFileDialog())
-            {
-                ofd.Filter = "Archivos de imagen|*.jpg;*.jpeg;*.png;*.bmp";
-                if (ofd.ShowDialog() == DialogResult.OK)
-                {
-                    PBproducto_imagen.Image = Image.FromFile(ofd.FileName);
-                    rutaImagenProducto = ofd.FileName; // Guarda la ruta para usarla después
-                }
-            }
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -345,7 +290,6 @@ namespace DobleCinco_BarberanCastillo
         descripcion_producto, 
         precio_producto, 
         cantidad_producto, 
-        imagen_producto, 
         id_categoria, 
         id_estado
         FROM producto WHERE id_estado = 1";
@@ -381,7 +325,6 @@ namespace DobleCinco_BarberanCastillo
                 var dt = new DataTable();
                 da.Fill(dt);
 
-                // Reutiliza la lógica para mostrar las imágenes en la grilla
                 dataGridView1.Columns.Clear();
                 dataGridView1.AutoGenerateColumns = false;
                 // ID
@@ -429,15 +372,6 @@ namespace DobleCinco_BarberanCastillo
                 };
                 dataGridView1.Columns.Add(colStock);
 
-                // Imagen (columna especial)
-                var colImagen = new DataGridViewImageColumn
-                {
-                    HeaderText = "Imagen",
-                    Name = "Imagen",
-                    ImageLayout = DataGridViewImageCellLayout.Zoom
-                };
-                dataGridView1.Columns.Add(colImagen);
-
                 // Categoría
                 var colCategoria = new DataGridViewTextBoxColumn
                 {
@@ -457,31 +391,16 @@ namespace DobleCinco_BarberanCastillo
                 };
                 dataGridView1.Columns.Add(colEstado);
 
-                // Cargar filas y las imágenes
+                // Cargar filas
                 dataGridView1.Rows.Clear();
                 foreach (DataRow row in dt.Rows)
                 {
-                    object imagenObj = null;
-                    string ruta = row["imagen_producto"]?.ToString();
-                    if (!string.IsNullOrEmpty(ruta))
-                    {
-                        string rutaCompleta = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ruta);
-                        if (File.Exists(rutaCompleta))
-                        {
-                            using (var imgTemp = Image.FromFile(rutaCompleta))
-                            {
-                                imagenObj = new Bitmap(imgTemp);
-                            }
-                        }
-                    }
-
                     dataGridView1.Rows.Add(
                         row["id_producto"],
                         row["nombre_producto"],
                         row["descripcion_producto"],
                         row["precio_producto"],
                         row["cantidad_producto"],
-                        imagenObj,
                         row["id_categoria"],
                         row["id_estado"]
                     );

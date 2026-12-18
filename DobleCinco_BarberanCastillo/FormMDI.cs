@@ -8,7 +8,8 @@ namespace DobleCinco_BarberanCastillo
 
         public FormMDI(int perfil)
         {
-            InitializeComponent();
+            InitializeComponent();            menuStrip1.BackColor = Tema.Suave;
+            Tema.Aplicar(this);
             perfilUsuario = perfil;
         }
 
@@ -93,13 +94,13 @@ namespace DobleCinco_BarberanCastillo
                 };
             }
 
-            usuarioToolStripMenuItem.Enabled = perfilUsuario == 1 || perfilUsuario == 2;
-            productosToolStripMenuItem.Enabled = perfilUsuario == 2 || perfilUsuario == 1; // Solo habilita el menú si el perfil es 1 (gerente) o 2 (administrador)
-            ventasToolStripMenuItem.Enabled = perfilUsuario == 3; // Habilita el menú si el perfil es 3 (vendedor)
-            ReportesToolStripMenuItem.Enabled = perfilUsuario == 1; // Solo habilita el menú si el perfil es 1 (gerente)
-            RProductoToolStripMenuItem.Enabled = perfilUsuario == 2; // Solo habilita el menú si el perfil es 2 (administrador)
-            RVentasToolStripMenuItem.Enabled = perfilUsuario == 3; // Habilita el menú si el perfil es 3 (vendedor)
-            backUpToolStripMenuItem.Enabled = perfilUsuario == 1; // Solo habilita el menú si el perfil es 1 (gerente)
+            usuarioToolStripMenuItem.Visible = perfilUsuario == 1 || perfilUsuario == 2;
+            productosToolStripMenuItem.Visible = perfilUsuario == 2 || perfilUsuario == 1; // Solo habilita el menï¿½ si el perfil es 1 (gerente) o 2 (administrador)
+            ventasToolStripMenuItem.Visible = perfilUsuario == 3; // Habilita el menï¿½ si el perfil es 3 (vendedor)
+            ReportesToolStripMenuItem.Visible = perfilUsuario == 1; // Solo habilita el menï¿½ si el perfil es 1 (gerente)
+            RProductoToolStripMenuItem.Visible = perfilUsuario == 2; // Solo habilita el menï¿½ si el perfil es 2 (administrador)
+            RVentasToolStripMenuItem.Visible = perfilUsuario == 3; // Habilita el menï¿½ si el perfil es 3 (vendedor)
+            backUpToolStripMenuItem.Visible = perfilUsuario == 1; // Solo habilita el menï¿½ si el perfil es 1 (gerente)
         }
 
         private void ReportesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -171,7 +172,7 @@ namespace DobleCinco_BarberanCastillo
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             base.OnFormClosed(e);
-            Application.Exit(); // Esto fuerza el cierre de toda la aplicación
+            Application.Exit(); // Esto fuerza el cierre de toda la aplicaciï¿½n
         }
 
         private void cerrarSesionToolStripMenuItem_Click(object sender, EventArgs e)

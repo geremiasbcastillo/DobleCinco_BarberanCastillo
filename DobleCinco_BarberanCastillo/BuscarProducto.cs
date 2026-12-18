@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
@@ -24,7 +24,7 @@ namespace DobleCinco_BarberanCastillo
 
         public BuscarProducto(string filtro, string filtro2)
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
             this.filtro_nombre = filtro;
             this.filtro_descripcion = filtro2;
         }

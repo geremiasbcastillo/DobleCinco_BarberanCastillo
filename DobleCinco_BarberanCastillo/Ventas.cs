@@ -1,4 +1,4 @@
-﻿using DobleCinco_BarberanCastillo.Controles;
+using DobleCinco_BarberanCastillo.Controles;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,7 +24,7 @@ namespace DobleCinco_BarberanCastillo
         int id_vendedor;
         public Ventas()
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
             ConfigurarDgvDetalleVenta();
         }
 

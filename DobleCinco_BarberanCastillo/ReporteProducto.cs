@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
@@ -19,7 +19,7 @@ namespace DobleCinco_BarberanCastillo
         private bool filtrosAplicados = false;
         public ReporteProducto()
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)

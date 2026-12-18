@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
@@ -17,7 +17,7 @@ namespace DobleCinco_BarberanCastillo
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
         public BackUp()
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
         }
 
         private void BackUp_Load(object sender, EventArgs e)

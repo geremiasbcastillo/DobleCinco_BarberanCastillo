@@ -1,4 +1,4 @@
-﻿using DobleCinco_BarberanCastillo.Controles;
+using DobleCinco_BarberanCastillo.Controles;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -34,7 +34,13 @@ namespace DobleCinco_BarberanCastillo
         }
         public Usuarios()
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
+            // Solo estetica: el combo de perfil ocupa todo el ancho y usa la misma fuente que los campos
+            foreach (Control c in cuPerfil2.Controls)
+            {
+                c.Dock = DockStyle.Fill;
+                c.Font = TNombre.Font;
+            }
         }
 
         private void Usuarios_Load(object sender, EventArgs e)

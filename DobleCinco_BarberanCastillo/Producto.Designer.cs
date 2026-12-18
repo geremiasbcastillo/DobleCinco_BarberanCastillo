@@ -1,4 +1,4 @@
-﻿namespace DobleCinco_BarberanCastillo
+namespace DobleCinco_BarberanCastillo
 {
     partial class Producto
     {
@@ -40,13 +40,10 @@
             precio_producto = new DataGridViewTextBoxColumn();
             producto_stock = new DataGridViewTextBoxColumn();
             producto_categoria = new DataGridViewTextBoxColumn();
-            dgvproducto_foto = new DataGridViewImageColumn();
             panel5 = new Panel();
             panel1 = new Panel();
-            BAgregarImagen = new Button();
             BProducto_agregar = new Button();
             CBCategoria = new ComboBox();
-            PBproducto_imagen = new PictureBox();
             TBNombre = new TextBox();
             LNombre = new Label();
             LCategoria = new Label();
@@ -69,7 +66,6 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)PBproducto_imagen).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             SuspendLayout();
             // 
@@ -99,7 +95,7 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { id_producto, nombre_producto, descripcion_producto, precio_producto, producto_stock, producto_categoria, dgvproducto_foto });
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { id_producto, nombre_producto, descripcion_producto, precio_producto, producto_stock, producto_categoria });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.ForeColor = SystemColors.ActiveCaptionText;
             dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
@@ -143,11 +139,6 @@
             producto_categoria.HeaderText = "Categoria";
             producto_categoria.Name = "producto_categoria";
             // 
-            // dgvproducto_foto
-            // 
-            dgvproducto_foto.HeaderText = "Imagen";
-            dgvproducto_foto.Name = "dgvproducto_foto";
-            // 
             // panel5
             // 
             panel5.BackColor = Color.FromArgb(0, 64, 0);
@@ -161,10 +152,8 @@
             // 
             panel1.AutoSize = true;
             panel1.BackColor = Color.FromArgb(0, 192, 0);
-            panel1.Controls.Add(BAgregarImagen);
             panel1.Controls.Add(BProducto_agregar);
             panel1.Controls.Add(CBCategoria);
-            panel1.Controls.Add(PBproducto_imagen);
             panel1.Controls.Add(TBNombre);
             panel1.Controls.Add(LNombre);
             panel1.Controls.Add(LCategoria);
@@ -191,17 +180,6 @@
             panel1.TabIndex = 17;
             panel1.Paint += panel1_Paint;
             // 
-            // BAgregarImagen
-            // 
-            BAgregarImagen.Font = new Font("Segoe UI", 12F);
-            BAgregarImagen.ForeColor = SystemColors.ActiveCaptionText;
-            BAgregarImagen.Location = new Point(624, 426);
-            BAgregarImagen.Name = "BAgregarImagen";
-            BAgregarImagen.Size = new Size(113, 43);
-            BAgregarImagen.TabIndex = 64;
-            BAgregarImagen.Text = "Imagen";
-            BAgregarImagen.UseVisualStyleBackColor = true;
-            // 
             // BProducto_agregar
             // 
             BProducto_agregar.Font = new Font("Segoe UI", 12F);
@@ -223,17 +201,6 @@
             CBCategoria.Size = new Size(254, 23);
             CBCategoria.TabIndex = 61;
             CBCategoria.ValueMember = "1 2 3";
-            // 
-            // PBproducto_imagen
-            // 
-            PBproducto_imagen.Image = Properties.Resources.shopping_bag_add__1_;
-            PBproducto_imagen.InitialImage = Properties.Resources.shopping_bag_add__1_;
-            PBproducto_imagen.Location = new Point(755, 369);
-            PBproducto_imagen.Name = "PBproducto_imagen";
-            PBproducto_imagen.Size = new Size(250, 183);
-            PBproducto_imagen.SizeMode = PictureBoxSizeMode.Zoom;
-            PBproducto_imagen.TabIndex = 62;
-            PBproducto_imagen.TabStop = false;
             // 
             // TBNombre
             // 
@@ -418,7 +385,6 @@
             panel5.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)PBproducto_imagen).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -433,10 +399,8 @@
         private ToolTip toolTip1;
         private Button BLimpiar;
         private Button button1;
-        private Button BAgregarImagen;
         private Button BProducto_agregar;
         private ComboBox CBCategoria;
-        private PictureBox PBproducto_imagen;
         private TextBox TBNombre;
         private Label LNombre;
         private Label LCategoria;
@@ -459,6 +423,5 @@
         private DataGridViewTextBoxColumn precio_producto;
         private DataGridViewTextBoxColumn producto_stock;
         private DataGridViewTextBoxColumn producto_categoria;
-        private DataGridViewImageColumn dgvproducto_foto;
     }
 }

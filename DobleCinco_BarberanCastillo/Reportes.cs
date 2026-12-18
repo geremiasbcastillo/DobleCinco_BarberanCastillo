@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,7 +14,7 @@ namespace DobleCinco_BarberanCastillo
     {
         public Reportes()
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
         }
 
         private void button2_Click(object sender, EventArgs e)

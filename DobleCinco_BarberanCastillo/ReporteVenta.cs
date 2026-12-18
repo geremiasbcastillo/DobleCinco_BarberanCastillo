@@ -1,4 +1,4 @@
-﻿using Microsoft.Reporting.WinForms;
+using Microsoft.Reporting.WinForms;
 using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 using System;
 using System.Collections.Generic;
@@ -23,7 +23,7 @@ namespace DobleCinco_BarberanCastillo
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
         public ReporteVenta()
         {
-            InitializeComponent();
+            InitializeComponent();            Tema.Aplicar(this);
         }
 
        
