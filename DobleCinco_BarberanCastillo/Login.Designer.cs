@@ -2,15 +2,8 @@
 {
     partial class Login
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             panel1 = new Panel();
@@ -42,61 +31,62 @@
             panel2.SuspendLayout();
             SuspendLayout();
             // 
-            // panel1
+            // panel1 (contenedor, ocupa toda la ventana)
             // 
-            panel1.BackColor = Color.White;
+            panel1.BackColor = Color.FromArgb(237, 247, 240);
             panel1.Controls.Add(panel2);
             panel1.Controls.Add(panel3);
             panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(20, 20);
+            panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(520, 480);
+            panel1.Size = new Size(560, 520);
             panel1.TabIndex = 0;
             panel1.Paint += panel1_Paint;
             // 
-            // panel3
+            // panel3 (encabezado)
             // 
-            panel3.BackColor = Color.FromArgb(20, 83, 45);
+            panel3.BackColor = Color.FromArgb(22, 101, 52);
             panel3.Controls.Add(label3);
             panel3.Dock = DockStyle.Top;
             panel3.Location = new Point(0, 0);
             panel3.Name = "panel3";
-            panel3.Size = new Size(520, 66);
+            panel3.Size = new Size(560, 70);
             panel3.TabIndex = 1;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI Semibold", 18F);
+            label3.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             label3.ForeColor = Color.White;
-            label3.Location = new Point(22, 14);
+            label3.Location = new Point(24, 12);
             label3.Name = "label3";
-            label3.Size = new Size(126, 28);
+            label3.Size = new Size(190, 37);
             label3.TabIndex = 0;
             label3.Text = "Iniciar Sesión";
             // 
-            // panel2
+            // panel2 (tarjeta centrada)
             // 
             panel2.Anchor = AnchorStyles.None;
-            panel2.BackColor = Color.FromArgb(249, 250, 251);
+            panel2.BackColor = Color.White;
+            panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(BInicio);
             panel2.Controls.Add(TBContraseña);
             panel2.Controls.Add(label2);
             panel2.Controls.Add(TBDni);
             panel2.Controls.Add(label1);
-            panel2.Location = new Point(80, 138);
+            panel2.Location = new Point(40, 110);
             panel2.Name = "panel2";
-            panel2.Size = new Size(360, 270);
+            panel2.Size = new Size(480, 360);
             panel2.TabIndex = 0;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 9.5F);
-            label1.ForeColor = Color.FromArgb(107, 114, 128);
-            label1.Location = new Point(30, 28);
+            label1.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            label1.ForeColor = Color.FromArgb(22, 101, 52);
+            label1.Location = new Point(40, 36);
             label1.Name = "label1";
-            label1.Size = new Size(33, 19);
+            label1.Size = new Size(34, 20);
             label1.TabIndex = 0;
             label1.Text = "DNI";
             // 
@@ -104,22 +94,22 @@
             // 
             TBDni.BackColor = Color.White;
             TBDni.BorderStyle = BorderStyle.FixedSingle;
-            TBDni.Font = new Font("Segoe UI", 11F);
+            TBDni.Font = new Font("Segoe UI", 13F);
             TBDni.ForeColor = Color.FromArgb(31, 41, 55);
-            TBDni.Location = new Point(32, 50);
+            TBDni.Location = new Point(40, 64);
             TBDni.Name = "TBDni";
-            TBDni.Size = new Size(296, 27);
+            TBDni.Size = new Size(398, 31);
             TBDni.TabIndex = 0;
             TBDni.KeyPress += TBDni_KeyPress;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9.5F);
-            label2.ForeColor = Color.FromArgb(107, 114, 128);
-            label2.Location = new Point(30, 100);
+            label2.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            label2.ForeColor = Color.FromArgb(22, 101, 52);
+            label2.Location = new Point(40, 126);
             label2.Name = "label2";
-            label2.Size = new Size(78, 19);
+            label2.Size = new Size(84, 20);
             label2.TabIndex = 2;
             label2.Text = "Contraseña";
             // 
@@ -127,27 +117,27 @@
             // 
             TBContraseña.BackColor = Color.White;
             TBContraseña.BorderStyle = BorderStyle.FixedSingle;
-            TBContraseña.Font = new Font("Segoe UI", 11F);
+            TBContraseña.Font = new Font("Segoe UI", 13F);
             TBContraseña.ForeColor = Color.FromArgb(31, 41, 55);
-            TBContraseña.Location = new Point(32, 122);
+            TBContraseña.Location = new Point(40, 154);
             TBContraseña.Name = "TBContraseña";
-            TBContraseña.Size = new Size(296, 27);
+            TBContraseña.Size = new Size(398, 31);
             TBContraseña.TabIndex = 1;
             TBContraseña.UseSystemPasswordChar = true;
             // 
             // BInicio
             // 
-            BInicio.BackColor = Color.FromArgb(22, 163, 74);
+            BInicio.BackColor = Color.FromArgb(22, 101, 52);
             BInicio.Cursor = Cursors.Hand;
             BInicio.FlatAppearance.BorderSize = 0;
-            BInicio.FlatAppearance.MouseDownBackColor = Color.FromArgb(21, 128, 61);
+            BInicio.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 83, 45);
             BInicio.FlatAppearance.MouseOverBackColor = Color.FromArgb(21, 128, 61);
             BInicio.FlatStyle = FlatStyle.Flat;
-            BInicio.Font = new Font("Segoe UI Semibold", 11F);
+            BInicio.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             BInicio.ForeColor = Color.White;
-            BInicio.Location = new Point(32, 186);
+            BInicio.Location = new Point(40, 240);
             BInicio.Name = "BInicio";
-            BInicio.Size = new Size(296, 44);
+            BInicio.Size = new Size(398, 52);
             BInicio.TabIndex = 2;
             BInicio.Text = "Iniciar";
             BInicio.UseVisualStyleBackColor = false;
@@ -158,12 +148,13 @@
             AcceptButton = BInicio;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 244, 246);
+            BackColor = Color.FromArgb(237, 247, 240);
             ClientSize = new Size(560, 520);
             Controls.Add(panel1);
             ForeColor = Color.FromArgb(31, 41, 55);
+            MinimumSize = new Size(480, 480);
             Name = "Login";
-            Padding = new Padding(20);
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Login";
             panel1.ResumeLayout(false);
             panel3.ResumeLayout(false);

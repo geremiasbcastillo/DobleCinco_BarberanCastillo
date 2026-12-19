@@ -1,4 +1,4 @@
-﻿namespace DobleCinco_BarberanCastillo.Controles
+namespace DobleCinco_BarberanCastillo.Controles
 {
     partial class CUFormaDePago
     {
@@ -33,6 +33,7 @@
             // 
             // CBFormaDePago
             // 
+            CBFormaDePago.Dock = DockStyle.Fill;
             CBFormaDePago.FormattingEnabled = true;
             CBFormaDePago.Location = new Point(0, 0);
             CBFormaDePago.Name = "CBFormaDePago";

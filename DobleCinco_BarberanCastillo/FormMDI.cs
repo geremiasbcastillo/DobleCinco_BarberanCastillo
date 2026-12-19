@@ -79,6 +79,28 @@ namespace DobleCinco_BarberanCastillo
             vts.Show();
         }
 
+        private void clientesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            foreach (Form frm in this.MdiChildren)
+            {
+                if (frm is Clientes)
+                {
+                    frm.BringToFront();
+                    frm.Focus();
+                    return;
+                }
+                else
+                {
+                    frm.Close();
+                }
+            }
+            Clientes cli = new Clientes();
+            cli.MdiParent = this;
+            cli.StartPosition = FormStartPosition.Manual;
+            cli.Location = new Point(0, 0);
+            cli.Show();
+        }
+
         private void FormMDI_Load(object sender, EventArgs e)
         {
             var u = Models.Sesion.UsuarioActual;
@@ -95,6 +117,7 @@ namespace DobleCinco_BarberanCastillo
             }
 
             usuarioToolStripMenuItem.Visible = perfilUsuario == 1 || perfilUsuario == 2;
+            clientesToolStripMenuItem.Visible = perfilUsuario == 2 || perfilUsuario == 3; // Solo visible para Administrador (2) y Vendedor (3)
             productosToolStripMenuItem.Visible = perfilUsuario == 2 || perfilUsuario == 1; // Solo habilita el men� si el perfil es 1 (gerente) o 2 (administrador)
             ventasToolStripMenuItem.Visible = perfilUsuario == 3; // Habilita el men� si el perfil es 3 (vendedor)
             ReportesToolStripMenuItem.Visible = perfilUsuario == 1; // Solo habilita el men� si el perfil es 1 (gerente)

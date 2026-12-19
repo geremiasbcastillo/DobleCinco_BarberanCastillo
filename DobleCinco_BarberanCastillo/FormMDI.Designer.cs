@@ -37,6 +37,7 @@ namespace DobleCinco_BarberanCastillo
             usuarioToolStripMenuItem = new ToolStripMenuItem();
             productosToolStripMenuItem = new ToolStripMenuItem();
             ventasToolStripMenuItem = new ToolStripMenuItem();
+            clientesToolStripMenuItem = new ToolStripMenuItem();
             ReportesToolStripMenuItem = new ToolStripMenuItem();
             RProductoToolStripMenuItem = new ToolStripMenuItem();
             RVentasToolStripMenuItem = new ToolStripMenuItem();
@@ -50,7 +51,7 @@ namespace DobleCinco_BarberanCastillo
             menuStrip1.BackColor = Color.LightGreen;
             menuStrip1.Dock = DockStyle.Left;
             menuStrip1.Font = new Font("Segoe UI", 10.5F);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { TSTB_Nombre, TSTB_Rol, usuarioToolStripMenuItem, productosToolStripMenuItem, ventasToolStripMenuItem, ReportesToolStripMenuItem, RProductoToolStripMenuItem, RVentasToolStripMenuItem, cerrarSesionToolStripMenuItem, backUpToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { TSTB_Nombre, TSTB_Rol, usuarioToolStripMenuItem, productosToolStripMenuItem, ventasToolStripMenuItem, clientesToolStripMenuItem, ReportesToolStripMenuItem, RProductoToolStripMenuItem, RVentasToolStripMenuItem, cerrarSesionToolStripMenuItem, backUpToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(8, 10, 8, 10);
@@ -116,6 +117,17 @@ namespace DobleCinco_BarberanCastillo
             ventasToolStripMenuItem.Text = "Ventas";
             ventasToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
             ventasToolStripMenuItem.Click += ventasToolStripMenuItem_Click;
+            // 
+            // clientesToolStripMenuItem
+            // 
+            clientesToolStripMenuItem.AutoSize = false;
+            clientesToolStripMenuItem.Margin = new Padding(0, 0, 0, 4);
+            clientesToolStripMenuItem.Name = "clientesToolStripMenuItem";
+            clientesToolStripMenuItem.Padding = new Padding(14, 0, 0, 0);
+            clientesToolStripMenuItem.Size = new Size(196, 40);
+            clientesToolStripMenuItem.Text = "Clientes";
+            clientesToolStripMenuItem.TextAlign = ContentAlignment.MiddleLeft;
+            clientesToolStripMenuItem.Click += clientesToolStripMenuItem_Click;
             // 
             // ReportesToolStripMenuItem
             // 
@@ -202,6 +214,7 @@ namespace DobleCinco_BarberanCastillo
         private ToolStripMenuItem usuarioToolStripMenuItem;
         private ToolStripMenuItem productosToolStripMenuItem;
         private ToolStripMenuItem ventasToolStripMenuItem;
+        private ToolStripMenuItem clientesToolStripMenuItem;
         private ToolStripMenuItem ReportesToolStripMenuItem;
         private ToolStripMenuItem RProductoToolStripMenuItem;
         private ToolStripMenuItem RVentasToolStripMenuItem;

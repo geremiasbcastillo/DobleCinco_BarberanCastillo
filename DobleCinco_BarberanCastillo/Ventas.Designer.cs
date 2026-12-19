@@ -1,4 +1,4 @@
-﻿namespace DobleCinco_BarberanCastillo
+namespace DobleCinco_BarberanCastillo
 {
     partial class Ventas
     {
@@ -36,12 +36,9 @@
             panel2 = new Panel();
             LTelefono = new Label();
             TBTelefono = new TextBox();
-            BCancelar = new Button();
-            BAceptar = new Button();
             label11 = new Label();
             TBDniSearch = new TextBox();
             BBuscarCliente = new Button();
-            button2 = new Button();
             label6 = new Label();
             TBDomicilio = new TextBox();
             label5 = new Label();
@@ -58,6 +55,7 @@
             producto_cantidad = new DataGridViewTextBoxColumn();
             producto_precio = new DataGridViewTextBoxColumn();
             panel4 = new Panel();
+            LTituloProducto = new Label();
             BBuscarProducto = new Button();
             TBDescripcion = new TextBox();
             LDesc = new Label();
@@ -187,6 +185,7 @@
             // 
             // CUFormaDePago
             // 
+            CUFormaDePago.BorderStyle = BorderStyle.FixedSingle;
             CUFormaDePago.Location = new Point(260, 44);
             CUFormaDePago.Name = "CUFormaDePago";
             CUFormaDePago.Size = new Size(220, 25);
@@ -197,6 +196,7 @@
             // 
             panel4.BackColor = Color.White;
             panel4.BorderStyle = BorderStyle.FixedSingle;
+            panel4.Controls.Add(LTituloProducto);
             panel4.Controls.Add(BBuscarProducto);
             panel4.Controls.Add(TBDescripcion);
             panel4.Controls.Add(LDesc);
@@ -204,47 +204,59 @@
             panel4.Controls.Add(LProducto);
             panel4.Dock = DockStyle.Top;
             panel4.Name = "panel4";
-            panel4.Size = new Size(884, 90);
+            panel4.Size = new Size(884, 122);
             panel4.TabIndex = 2;
             // 
-            // LProducto
+            // LTituloProducto
             // 
-            LProducto.AutoSize = true;
-            LProducto.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            LProducto.ForeColor = Color.FromArgb(22, 101, 52);
-            LProducto.Location = new Point(20, 14);
-            LProducto.Name = "LProducto";
-            LProducto.Size = new Size(66, 19);
-            LProducto.TabIndex = 0;
-            LProducto.Text = "Producto";
-            // 
-            // TBProducto
-            // 
-            TBProducto.Font = new Font("Segoe UI", 10F);
-            TBProducto.Location = new Point(20, 42);
-            TBProducto.Name = "TBProducto";
-            TBProducto.Size = new Size(170, 25);
-            TBProducto.TabIndex = 1;
+            LTituloProducto.AutoSize = true;
+            LTituloProducto.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            LTituloProducto.ForeColor = Color.FromArgb(22, 101, 52);
+            LTituloProducto.Location = new Point(20, 12);
+            LTituloProducto.Name = "LTituloProducto";
+            LTituloProducto.Size = new Size(146, 25);
+            LTituloProducto.TabIndex = 0;
+            LTituloProducto.Text = "Buscar producto";
             // 
             // LDesc
             // 
             LDesc.AutoSize = true;
             LDesc.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             LDesc.ForeColor = Color.FromArgb(22, 101, 52);
-            LDesc.Location = new Point(210, 14);
+            LDesc.Location = new Point(20, 48);
             LDesc.Name = "LDesc";
-            LDesc.Size = new Size(83, 19);
-            LDesc.TabIndex = 2;
-            LDesc.Text = "Descripción";
+            LDesc.Size = new Size(22, 19);
+            LDesc.TabIndex = 1;
+            LDesc.Text = "ID";
             // 
             // TBDescripcion
             // 
-            TBDescripcion.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             TBDescripcion.Font = new Font("Segoe UI", 10F);
-            TBDescripcion.Location = new Point(210, 42);
+            TBDescripcion.Location = new Point(20, 74);
             TBDescripcion.Name = "TBDescripcion";
-            TBDescripcion.Size = new Size(520, 25);
-            TBDescripcion.TabIndex = 3;
+            TBDescripcion.Size = new Size(170, 25);
+            TBDescripcion.TabIndex = 2;
+            TBDescripcion.KeyPress += TBDni_KeyPress;
+            // 
+            // LProducto
+            // 
+            LProducto.AutoSize = true;
+            LProducto.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            LProducto.ForeColor = Color.FromArgb(22, 101, 52);
+            LProducto.Location = new Point(210, 48);
+            LProducto.Name = "LProducto";
+            LProducto.Size = new Size(66, 19);
+            LProducto.TabIndex = 3;
+            LProducto.Text = "Nombre";
+            // 
+            // TBProducto
+            // 
+            TBProducto.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            TBProducto.Font = new Font("Segoe UI", 10F);
+            TBProducto.Location = new Point(210, 74);
+            TBProducto.Name = "TBProducto";
+            TBProducto.Size = new Size(520, 25);
+            TBProducto.TabIndex = 4;
             // 
             // BBuscarProducto
             // 
@@ -255,10 +267,10 @@
             BBuscarProducto.FlatStyle = FlatStyle.Flat;
             BBuscarProducto.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             BBuscarProducto.ForeColor = Color.White;
-            BBuscarProducto.Location = new Point(760, 38);
+            BBuscarProducto.Location = new Point(760, 70);
             BBuscarProducto.Name = "BBuscarProducto";
             BBuscarProducto.Size = new Size(104, 32);
-            BBuscarProducto.TabIndex = 4;
+            BBuscarProducto.TabIndex = 5;
             BBuscarProducto.Text = "Buscar";
             BBuscarProducto.UseVisualStyleBackColor = false;
             BBuscarProducto.Click += BBuscarProducto_Click;
@@ -361,12 +373,9 @@
             panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(LTelefono);
             panel2.Controls.Add(TBTelefono);
-            panel2.Controls.Add(BCancelar);
-            panel2.Controls.Add(BAceptar);
             panel2.Controls.Add(label11);
             panel2.Controls.Add(TBDniSearch);
             panel2.Controls.Add(BBuscarCliente);
-            panel2.Controls.Add(button2);
             panel2.Controls.Add(label6);
             panel2.Controls.Add(TBDomicilio);
             panel2.Controls.Add(label5);
@@ -411,6 +420,7 @@
             TBDniSearch.Name = "TBDniSearch";
             TBDniSearch.Size = new Size(340, 25);
             TBDniSearch.TabIndex = 2;
+            TBDniSearch.KeyPress += TBDni_KeyPress;
             // 
             // BBuscarCliente
             // 
@@ -517,55 +527,6 @@
             TBTelefono.Size = new Size(340, 25);
             TBTelefono.TabIndex = 13;
             // 
-            // button2 (Agregar cliente)
-            // 
-            button2.BackColor = Color.FromArgb(22, 101, 52);
-            button2.Cursor = Cursors.Hand;
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(24, 436);
-            button2.Name = "button2";
-            button2.Size = new Size(150, 34);
-            button2.TabIndex = 14;
-            button2.Text = "Agregar cliente";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
-            // 
-            // BAceptar
-            // 
-            BAceptar.BackColor = Color.FromArgb(22, 101, 52);
-            BAceptar.Cursor = Cursors.Hand;
-            BAceptar.FlatAppearance.BorderSize = 0;
-            BAceptar.FlatStyle = FlatStyle.Flat;
-            BAceptar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            BAceptar.ForeColor = Color.White;
-            BAceptar.Location = new Point(186, 436);
-            BAceptar.Name = "BAceptar";
-            BAceptar.Size = new Size(150, 34);
-            BAceptar.TabIndex = 15;
-            BAceptar.Text = "Aceptar";
-            BAceptar.UseVisualStyleBackColor = false;
-            BAceptar.Click += BAceptar_Click;
-            // 
-            // BCancelar
-            // 
-            BCancelar.BackColor = Color.White;
-            BCancelar.Cursor = Cursors.Hand;
-            BCancelar.FlatAppearance.BorderColor = Color.FromArgb(22, 101, 52);
-            BCancelar.FlatAppearance.BorderSize = 1;
-            BCancelar.FlatStyle = FlatStyle.Flat;
-            BCancelar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            BCancelar.ForeColor = Color.FromArgb(22, 101, 52);
-            BCancelar.Location = new Point(348, 436);
-            BCancelar.Name = "BCancelar";
-            BCancelar.Size = new Size(142, 34);
-            BCancelar.TabIndex = 16;
-            BCancelar.Text = "Cancelar";
-            BCancelar.UseVisualStyleBackColor = false;
-            BCancelar.Click += BCancelar_Click;
-            // 
             // Ventas
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -603,6 +564,7 @@
         private Panel panelPie;
         private DataGridView dgvDetalleVenta;
         private Panel panel4;
+        private Label LTituloProducto;
         private Button BBuscarProducto;
         private TextBox TBDescripcion;
         private Label LDesc;
@@ -614,12 +576,9 @@
         private DateTimePicker DTPFecha;
         private Label LFecha;
         private Panel panel2;
-        private Button BCancelar;
-        private Button BAceptar;
         private Label label11;
         private TextBox TBDniSearch;
         private Button BBuscarCliente;
-        private Button button2;
         private Label label6;
         private TextBox TBDomicilio;
         private Label label5;

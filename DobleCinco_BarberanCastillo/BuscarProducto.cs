@@ -20,13 +20,13 @@ namespace DobleCinco_BarberanCastillo
         public decimal PrecioCostoProducto;
 
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
-        private string filtro_nombre, filtro_descripcion;
+        private string filtro_nombre, filtro_id;
 
-        public BuscarProducto(string filtro, string filtro2)
+        public BuscarProducto(string filtroNombre, string filtroId)
         {
             InitializeComponent();            Tema.Aplicar(this);
-            this.filtro_nombre = filtro;
-            this.filtro_descripcion = filtro2;
+            this.filtro_nombre = filtroNombre?.Trim() ?? "";
+            this.filtro_id = filtroId?.Trim() ?? "";
         }
 
         private void BuscarProducto_Load(object sender, EventArgs e)
@@ -42,21 +42,43 @@ namespace DobleCinco_BarberanCastillo
         {
             using (var conn = new SqlConnection(connectionString))
             {
-                string query = @"SELECT id_producto AS 'ID', 
-                                        descripcion_producto AS Descripción, 
-                                        precio_producto AS 'Precio',
-                                        cantidad_producto AS 'Cantidad'
+                string query = @"SELECT id_producto AS [ID], 
+                                        nombre_producto AS [Nombre],
+                                        descripcion_producto AS [Descripción], 
+                                        precio_producto AS [Precio],
+                                        cantidad_producto AS [Cantidad]
                                  FROM Producto 
-                                 WHERE descripcion_producto LIKE @filtro_descripcion OR nombre_producto LIKE @filtro_nombre"; // Buscamos por descripción o por un ID de texto si lo tuvieras
+                                 WHERE id_estado = 1";
 
                 try
                 {
-                    conn.Open();
-                    var da = new SqlDataAdapter(query, conn);
-                    // Usamos el filtro que recibimos en el constructor
-                    da.SelectCommand.Parameters.AddWithValue("@filtro_descripcion", "%" + this.filtro_descripcion + "%");
-                    da.SelectCommand.Parameters.AddWithValue("@filtro_nombre", this.filtro_nombre + "%");
+                    using var cmd = new SqlCommand();
+                    cmd.Connection = conn;
 
+                    if (!string.IsNullOrEmpty(this.filtro_id))
+                    {
+                        if (int.TryParse(this.filtro_id, out int idBuscado))
+                        {
+                            query += " AND id_producto = @filtro_id";
+                            cmd.Parameters.AddWithValue("@filtro_id", idBuscado);
+                        }
+                        else
+                        {
+                            MessageBox.Show("El ID debe ser un número válido.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            dgvProductos.DataSource = null;
+                            return;
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(this.filtro_nombre))
+                    {
+                        query += " AND nombre_producto LIKE @filtro_nombre";
+                        cmd.Parameters.AddWithValue("@filtro_nombre", "%" + this.filtro_nombre + "%");
+                    }
+
+                    cmd.CommandText = query;
+                    conn.Open();
+                    var da = new SqlDataAdapter(cmd);
                     var dt = new DataTable();
                     da.Fill(dt);
                     dgvProductos.DataSource = dt;
