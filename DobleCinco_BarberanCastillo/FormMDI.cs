@@ -101,6 +101,12 @@ namespace DobleCinco_BarberanCastillo
             RProductoToolStripMenuItem.Visible = perfilUsuario == 2; // Solo habilita el men� si el perfil es 2 (administrador)
             RVentasToolStripMenuItem.Visible = perfilUsuario == 3; // Habilita el men� si el perfil es 3 (vendedor)
             backUpToolStripMenuItem.Visible = perfilUsuario == 1; // Solo habilita el men� si el perfil es 1 (gerente)
+        
+        var inicio = new ToolStripMenuItem("Inicio");
+        inicio.Click += (s, ev) => AbrirHome();
+        menuStrip1.Items.Insert(0, inicio);
+
+        AbrirHome();
         }
 
         private void ReportesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -183,6 +189,38 @@ namespace DobleCinco_BarberanCastillo
 
         }
 
+        private void AbrirHome()
+        {
+            foreach (Form frm in this.MdiChildren)
+            {
+                if (frm is Home)
+                {
+                    frm.BringToFront();
+                    frm.Focus();
+                    return;
+                }
+                else
+                {
+                    frm.Close();
+                }
+            }
+
+            var u = Models.Sesion.UsuarioActual;
+            string nombre = u != null ? $"{u.Nombre} {u.Apellido}" : "";
+            string rol = perfilUsuario switch
+            {
+                1 => "Gerente",
+                2 => "Administrador",
+                3 => "Vendedor",
+                _ => "Desconocido"
+            };
+
+            Home home = new Home(nombre, rol);
+            home.MdiParent = this;
+            home.FormBorderStyle = FormBorderStyle.None;
+            home.Dock = DockStyle.Fill;
+            home.Show();
+        }
         private void backUpToolStripMenuItem_Click(object sender, EventArgs e)
         {
             foreach (Form frm in this.MdiChildren)
