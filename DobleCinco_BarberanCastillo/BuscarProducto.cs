@@ -14,17 +14,20 @@ namespace DobleCinco_BarberanCastillo
 {
     public partial class BuscarProducto : Form
     {
-        // Propiedades públicas para devolver los datos del producto seleccionado
         public int IdProductoSeleccionado;
         public string DescripcionProducto;
         public decimal PrecioCostoProducto;
+        public int CantidadSeleccionada;
 
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
         private string filtro_nombre, filtro_id;
 
+        // id, descripción, precio, cantidad
+        public event Action<int, string, decimal, int> ProductoSeleccionado;
+
         public BuscarProducto(string filtroNombre, string filtroId)
         {
-            InitializeComponent();            Tema.Aplicar(this);
+            InitializeComponent(); Tema.Aplicar(this);
             this.filtro_nombre = filtroNombre?.Trim() ?? "";
             this.filtro_id = filtroId?.Trim() ?? "";
         }
@@ -32,10 +35,10 @@ namespace DobleCinco_BarberanCastillo
         private void BuscarProducto_Load(object sender, EventArgs e)
         {
             CargarProductos();
-            // Configurar el DataGridView para que no se puedan editar las celdas y se seleccione la fila completa
             dgvProductos.ReadOnly = true;
             dgvProductos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvProductos.MultiSelect = false;
+            MostrarDetalle();
         }
 
         private void CargarProductos()
@@ -90,26 +93,76 @@ namespace DobleCinco_BarberanCastillo
             }
         }
 
-        public event Action<int, string, decimal> ProductoSeleccionado;
+        // Rellena los campos de abajo con la fila seleccionada
+        private void MostrarDetalle()
+        {
+            var fila = dgvProductos.CurrentRow;
+            if (fila == null || fila.Cells["ID"].Value == null)
+            {
+                TBId.Clear();
+                TBNombre.Clear();
+                TBDescripcion.Clear();
+                TBPrecio.Clear();
+                TBStock.Clear();
+                NUDCantidad.Enabled = false;
+                BAceptar.Enabled = false;
+                return;
+            }
+
+            int stock = Convert.ToInt32(fila.Cells["Cantidad"].Value);
+
+            TBId.Text = fila.Cells["ID"].Value.ToString();
+            TBNombre.Text = fila.Cells["Nombre"].Value?.ToString();
+            TBDescripcion.Text = fila.Cells["Descripción"].Value?.ToString();
+            TBPrecio.Text = Convert.ToDecimal(fila.Cells["Precio"].Value).ToString("N2");
+            TBStock.Text = stock.ToString();
+
+            bool hayStock = stock > 0;
+            NUDCantidad.Enabled = hayStock;
+            BAceptar.Enabled = hayStock;
+
+            // El máximo de cantidad es el stock disponible
+            NUDCantidad.Minimum = 1;
+            NUDCantidad.Maximum = hayStock ? stock : 1;
+            NUDCantidad.Value = 1;
+        }
+
+        private void dgvProductos_SelectionChanged(object sender, EventArgs e)
+        {
+            MostrarDetalle();
+        }
 
         private void BAceptar_Click(object sender, EventArgs e)
         {
-            if (dgvProductos.CurrentRow != null)
-            {
-                var fila = dgvProductos.CurrentRow;
-                IdProductoSeleccionado = Convert.ToInt32(fila.Cells["ID"].Value);
-                DescripcionProducto = fila.Cells["Descripción"].Value.ToString();
-                PrecioCostoProducto = Convert.ToDecimal(fila.Cells["Precio"].Value);
-
-                // Dispara el evento
-                ProductoSeleccionado?.Invoke(IdProductoSeleccionado, DescripcionProducto, PrecioCostoProducto);
-
-                this.Close();
-            }
-            else
+            var fila = dgvProductos.CurrentRow;
+            if (fila == null || fila.Cells["ID"].Value == null)
             {
                 MessageBox.Show("Por favor, seleccione un producto.", "Advertencia");
+                return;
             }
+
+            int stock = Convert.ToInt32(fila.Cells["Cantidad"].Value);
+            int cantidad = (int)NUDCantidad.Value;
+
+            if (cantidad <= 0)
+            {
+                MessageBox.Show("La cantidad debe ser mayor a cero.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (cantidad > stock)
+            {
+                MessageBox.Show($"Stock insuficiente. Disponible: {stock}.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            IdProductoSeleccionado = Convert.ToInt32(fila.Cells["ID"].Value);
+            DescripcionProducto = fila.Cells["Descripción"].Value.ToString();
+            PrecioCostoProducto = Convert.ToDecimal(fila.Cells["Precio"].Value);
+            CantidadSeleccionada = cantidad;
+
+            ProductoSeleccionado?.Invoke(IdProductoSeleccionado, DescripcionProducto, PrecioCostoProducto, CantidadSeleccionada);
+
+            this.Close();
         }
 
         private void BCancelar_Click(object sender, EventArgs e)
@@ -118,12 +171,13 @@ namespace DobleCinco_BarberanCastillo
             this.Close();
         }
 
-        // Para mejorar la experiencia, si el usuario hace doble clic, también se selecciona
+        // Doble clic: lleva el foco a la cantidad para editarla
         private void dgvProductos_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0) // Asegurarse de que no hizo clic en el encabezado
+            if (e.RowIndex >= 0 && NUDCantidad.Enabled)
             {
-                BAceptar.PerformClick();
+                NUDCantidad.Focus();
+                NUDCantidad.Select(0, NUDCantidad.Text.Length);
             }
         }
     }

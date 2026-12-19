@@ -101,43 +101,33 @@ namespace DobleCinco_BarberanCastillo
             string filtro_id = TBDescripcion.Text.Trim();
             var formBusqueda = new BuscarProducto(filtro_nombre, filtro_id);
 
-            formBusqueda.ProductoSeleccionado += (id, descripcion, precio) =>
+            formBusqueda.ProductoSeleccionado += (id, descripcion, precio, cantidad) =>
+        {
+            bool yaExiste = false;
+            foreach (DataGridViewRow row in dgvDetalleVenta.Rows)
             {
-                // =========================================================
-                // 1. REVISAR SI EL PRODUCTO YA EXISTE
-                // =========================================================
-                bool yaExiste = false;
-                foreach (DataGridViewRow row in dgvDetalleVenta.Rows)
+                if (row.IsNewRow) continue;
+                if (row.Cells["id_producto"].Value != null && Convert.ToInt32(row.Cells["id_producto"].Value) == id)
                 {
-                    // Omitir la fila nueva (la que está vacía al final)
-                    if (row.IsNewRow) continue;
-
-                    // Comparar el ID del producto seleccionado (int)
-                    // con el ID de la celda de la grilla (object)
-                    if (row.Cells["id_producto"].Value != null && Convert.ToInt32(row.Cells["id_producto"].Value) == id)
-                    {
-                        yaExiste = true;
-                        break; // Salimos del bucle, ya lo encontramos
-                    }
+                    yaExiste = true;
+                    break;
                 }
+            }
 
-                if (yaExiste)
-                {
-                    // Si ya existe, mostrar el mensaje de advertencia
-                    MessageBox.Show("Ese producto ya está agregado.", "Producto Duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-                else
-                {
-                    // Si no existe, agregarlo a la grilla
-                    dgvDetalleVenta.Rows.Add(id, descripcion, 1, precio);
-                }
+            if (yaExiste)
+            {
+                MessageBox.Show("Ese producto ya está agregado. Modifique la cantidad directamente en la grilla.", "Producto duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else
+            {
+                dgvDetalleVenta.Rows.Add(id, descripcion, cantidad, precio);
+            }
 
-                // Limpieza (esto se hace siempre, exista o no)
-                TBProducto.Clear();
-                TBDescripcion.Clear();
-                TBDescripcion.Focus();
-                BBuscarProducto.Enabled = true;
-            };
+            TBProducto.Clear();
+            TBDescripcion.Clear();
+            TBDescripcion.Focus();
+            BBuscarProducto.Enabled = true;
+        };
 
             formBusqueda.FormClosed += (s, args) => BBuscarProducto.Enabled = true;
 
@@ -146,18 +136,54 @@ namespace DobleCinco_BarberanCastillo
 
         private void ConfigurarDgvDetalleVenta()
         {
-            // Asegúrate de que el control no esté completamente en ReadOnly
             dgvDetalleVenta.ReadOnly = false;
 
-            // Si usas nombres de columnas, ajústalos a los tuyos
             dgvDetalleVenta.Columns["id_producto"].ReadOnly = true;
             dgvDetalleVenta.Columns["producto_descripcion"].ReadOnly = true;
             dgvDetalleVenta.Columns["producto_cantidad"].ReadOnly = false;
             dgvDetalleVenta.Columns["producto_precio"].ReadOnly = true;
 
-            // Opcional: facilitar la edición al entrar en la celda
             dgvDetalleVenta.EditMode = DataGridViewEditMode.EditOnEnter;
-        }
+
+            // Columna con el botón para sacar del carrito
+            var colQuitar = new DataGridViewButtonColumn
+            {
+                Name = "col_quitar",
+                HeaderText = "",
+                Text = "Quitar",
+                UseColumnTextForButtonValue = true,
+                FlatStyle = FlatStyle.Flat,
+                FillWeight = 15F,
+                ReadOnly = true
+            };
+            colQuitar.DefaultCellStyle.BackColor = Color.FromArgb(185, 28, 28);
+            colQuitar.DefaultCellStyle.ForeColor = Color.White;
+            colQuitar.DefaultCellStyle.SelectionBackColor = Color.FromArgb(185, 28, 28);
+            colQuitar.DefaultCellStyle.SelectionForeColor = Color.White;
+            colQuitar.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvDetalleVenta.Columns.Add(colQuitar);
+
+            foreach (DataGridViewColumn col in dgvDetalleVenta.Columns)
+                col.SortMode = DataGridViewColumnSortMode.NotSortable;
+
+            dgvDetalleVenta.CellContentClick += dgvDetalleVenta_CellContentClick;
+    }
+
+    private void dgvDetalleVenta_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    {
+        if (e.RowIndex < 0) return;
+        if (dgvDetalleVenta.Columns[e.ColumnIndex].Name != "col_quitar") return;
+
+        // Cierra la edición de la cantidad antes de borrar la fila
+        dgvDetalleVenta.EndEdit();
+
+        string producto = dgvDetalleVenta.Rows[e.RowIndex].Cells["producto_descripcion"].Value?.ToString();
+        var r = MessageBox.Show($"¿Sacar \"{producto}\" de la venta?", "Quitar producto",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+        if (r == DialogResult.Yes)
+            dgvDetalleVenta.Rows.RemoveAt(e.RowIndex);
+    }
 
         private void BVenta_Click(object sender, EventArgs e)
         {
