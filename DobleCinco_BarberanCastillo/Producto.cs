@@ -110,8 +110,8 @@ namespace DobleCinco_BarberanCastillo
         {
             HabilitarCampos(false);
             BProducto_agregar.Enabled = true;
-            BModificar.Enabled = true;
-            BEliminar.Enabled = true;
+            BModificar.Enabled = idSeleccionado > 0;
+            BEliminar.Enabled = idSeleccionado > 0;
             BAceptar.Enabled = false;
             BCancelar.Enabled = false;
         }
@@ -166,6 +166,8 @@ namespace DobleCinco_BarberanCastillo
             TBVenta.Text = Convert.ToDecimal(fila.Cells["precio_producto"].Value).ToString("0.##", Ar);
             TBStock.Text = fila.Cells["producto_stock"].Value?.ToString();
             CBCategoria.SelectedValue = Convert.ToInt32(fila.Cells["id_categoria"].Value);
+            BModificar.Enabled = true;
+            BEliminar.Enabled = true;
         }
 
         // Productos dados de baja se pintan en rojo (igual que en Usuarios)
@@ -215,6 +217,7 @@ namespace DobleCinco_BarberanCastillo
         {
             LimpiarCampos();
             accionActual = "";
+            dataGridView1.ClearSelection();
             EstadoInicial();
         }
 
@@ -397,6 +400,11 @@ namespace DobleCinco_BarberanCastillo
         private void button1_Click(object sender, EventArgs e)
         {
             CargarProductos();
+            if (accionActual == "")
+            {
+                LimpiarCampos();
+                EstadoInicial();
+            }
         }
 
         private void BLimpiar_Click(object sender, EventArgs e)
@@ -405,6 +413,11 @@ namespace DobleCinco_BarberanCastillo
             numericUpDown1.Value = 0;
             comboBox1.SelectedIndex = -1;
             CargarProductos();
+            if (accionActual == "")
+            {
+                LimpiarCampos();
+                EstadoInicial();
+            }
         }
 
         // ---------- Validación de teclas ----------
