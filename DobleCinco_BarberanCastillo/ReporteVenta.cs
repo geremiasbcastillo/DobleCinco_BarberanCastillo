@@ -22,12 +22,15 @@ namespace DobleCinco_BarberanCastillo
     public partial class ReporteVenta : Form
     {
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
+
+        // Perfil 3 = Vendedor: solo ve sus propias ventas y no tiene filtro por vendedor
+        private bool EsVendedor => Models.Sesion.UsuarioActual.PerfilId == 3;
+
         public ReporteVenta()
         {
-            InitializeComponent();            Tema.Aplicar(this);
+            InitializeComponent();
+            Tema.Aplicar(this);
         }
-
-       
 
         private void LVentas_Click(object sender, EventArgs e)
         {
@@ -46,7 +49,7 @@ namespace DobleCinco_BarberanCastillo
             string query = @"SELECT 
                         v.id_venta AS 'Nro Venta',
                         v.venta_fecha AS 'Fecha',
-                        u.nombre_usuario AS 'Vendedor',
+                        u.nombre_usuario + ' ' + u.apellido_usuario AS 'Vendedor',
                         c.nombre_cliente + ' ' + c.apellido_cliente AS 'Cliente'
                      FROM venta v
                      INNER JOIN usuario u ON u.id_usuario = v.id_usuarios
@@ -54,14 +57,9 @@ namespace DobleCinco_BarberanCastillo
 
             List<SqlParameter> parametros = new List<SqlParameter>();
 
-            // (Asumo que 3 es 'Vendedor' y PerfilId es el nombre correcto)
-            if (Models.Sesion.UsuarioActual.PerfilId == 3)
+            if (EsVendedor)
             {
                 query += " WHERE v.id_usuarios = @IdUsuario";
-
-                // --- CORRECCIÓN LÓGICA ---
-                // Debes pasar el ID del Usuario, no el ID del Perfil.
-                // Asegúrate de que 'id_usuario' sea el nombre correcto de tu propiedad en el modelo Sesion.
                 parametros.Add(new SqlParameter("@IdUsuario", Models.Sesion.UsuarioActual.Id));
             }
 
@@ -76,7 +74,51 @@ namespace DobleCinco_BarberanCastillo
             da.Fill(dt);
             dgvVentas.DataSource = null;
             dgvVentas.DataSource = dt;
+            AsegurarColumnaFactura();
             dgvVentas.Refresh();
+        }
+
+        // Deja la columna del botón "Descargar" siempre al final de la grilla.
+        // Cada vez que se reasigna el DataSource, las columnas del DataTable se agregan
+        // después de las existentes, por eso se quita y se vuelve a agregar.
+        private void AsegurarColumnaFactura()
+        {
+            if (dgvVentas.Columns.Contains("DescargarFactura"))
+                dgvVentas.Columns.Remove("DescargarFactura");
+
+            dgvVentas.Columns.Add(new DataGridViewButtonColumn
+            {
+                Name = "DescargarFactura",
+                HeaderText = "Factura",
+                Text = "Descargar",
+                UseColumnTextForButtonValue = true,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            });
+        }
+
+        // Llena el combo con los vendedores que tienen ventas (solo para quien no es vendedor)
+        private void CargarVendedores()
+        {
+            using var conn = new SqlConnection(connectionString);
+            var da = new SqlDataAdapter(@"
+                SELECT u.id_usuario AS Id,
+                       u.nombre_usuario + ' ' + u.apellido_usuario AS Nombre
+                FROM usuario u
+                WHERE EXISTS (SELECT 1 FROM venta v WHERE v.id_usuarios = u.id_usuario)
+                ORDER BY u.nombre_usuario, u.apellido_usuario", conn);
+
+            var dt = new DataTable();
+            da.Fill(dt);
+
+            DataRow todos = dt.NewRow();
+            todos["Id"] = 0;
+            todos["Nombre"] = "Todos";
+            dt.Rows.InsertAt(todos, 0);
+
+            CBVendedor.DisplayMember = "Nombre";
+            CBVendedor.ValueMember = "Id";
+            CBVendedor.DataSource = dt;
+            CBVendedor.SelectedIndex = 0;
         }
 
         private void bindingSource1_CurrentChanged(object sender, EventArgs e)
@@ -86,21 +128,21 @@ namespace DobleCinco_BarberanCastillo
 
         private void ReporteVenta_Load(object sender, EventArgs e)
         {
-            CargarDatos();
-
-            // Verifica si la columna ya existe para evitar duplicados
-            if (!dgvVentas.Columns.Contains("DescargarFactura"))
+            if (EsVendedor)
             {
-                var btnCol = new DataGridViewButtonColumn
-                {
-                    Name = "DescargarFactura",
-                    HeaderText = "Factura",
-                    Text = "Descargar",
-                    UseColumnTextForButtonValue = true,
-                    AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
-                };
-                dgvVentas.Columns.Add(btnCol);
+                // El vendedor ve solo sus ventas: se oculta el filtro por vendedor
+                label5.Visible = false;
+                CBVendedor.Visible = false;
+                BGenerar.Left = 440;
+                BLimpiar.Left = BGenerar.Right + 10;
+                panel3.Width = BLimpiar.Right + 20;
             }
+            else
+            {
+                CargarVendedores();
+            }
+
+            CargarDatos();   // ya agrega la columna "Descargar" al final
 
             dgvVentas.CellClick += dgvVentas_CellClick;
         }
@@ -109,13 +151,21 @@ namespace DobleCinco_BarberanCastillo
         {
             try
             {
-                string fechaDesde = DTFechaDesde.Text.Trim();
-                string fechaHasta = DTFechaHasta.Text.Trim();
+                // Las fechas solo filtran si su casilla está tildada
+                bool usarDesde = DTFechaDesde.Checked;
+                bool usarHasta = DTFechaHasta.Checked;
+
+                if (usarDesde && usarHasta && DTFechaDesde.Value.Date > DTFechaHasta.Value.Date)
+                {
+                    MessageBox.Show("La fecha \"Desde\" no puede ser posterior a la fecha \"Hasta\".",
+                        "Filtro de fechas", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 string query = @"SELECT 
                                     v.id_venta AS 'Nro Venta',
                                     v.venta_fecha AS 'Fecha',
-                                    u.nombre_usuario AS 'Vendedor',
+                                    u.nombre_usuario + ' ' + u.apellido_usuario AS 'Vendedor',
                                     c.nombre_cliente + ' ' + c.apellido_cliente AS 'Cliente'
                                  FROM venta v
                                  INNER JOIN usuario u ON u.id_usuario = v.id_usuarios
@@ -124,23 +174,32 @@ namespace DobleCinco_BarberanCastillo
                 List<string> condiciones = new();
                 SqlCommand cmd = new SqlCommand();
 
-
-                if (Models.Sesion.UsuarioActual.PerfilId == 3) // Si es Vendedor
+                if (EsVendedor)
                 {
+                    // Vendedor: siempre solo sus propias ventas
                     condiciones.Add("v.id_usuarios = @IdUsuarioLogueado");
                     cmd.Parameters.AddWithValue("@IdUsuarioLogueado", Models.Sesion.UsuarioActual.Id);
                 }
-                if (!string.IsNullOrEmpty(fechaDesde))
+                else if (CBVendedor.SelectedValue != null && CBVendedor.SelectedValue is not DataRowView)
+                {
+                    // Gerente/otros: filtra por el vendedor elegido ("Todos" = sin filtro)
+                    int idVendedor = Convert.ToInt32(CBVendedor.SelectedValue);
+                    if (idVendedor > 0)
+                    {
+                        condiciones.Add("v.id_usuarios = @IdVendedor");
+                        cmd.Parameters.AddWithValue("@IdVendedor", idVendedor);
+                    }
+                }
+
+                if (usarDesde)
                 {
                     condiciones.Add("v.venta_fecha >= @FechaDesde");
-                    DateTime fechaDesdePar = DateTime.Parse(DTFechaDesde.Text).Date;
-                    cmd.Parameters.AddWithValue("@FechaDesde", fechaDesdePar);
+                    cmd.Parameters.AddWithValue("@FechaDesde", DTFechaDesde.Value.Date);
                 }
-                if (!string.IsNullOrEmpty(fechaHasta))
+                if (usarHasta)
                 {
                     condiciones.Add("v.venta_fecha < @FechaHasta");
-                    DateTime fechaHastaSiguiente = DateTime.Parse(DTFechaHasta.Text).Date.AddDays(1);
-                    cmd.Parameters.AddWithValue("@FechaHasta", fechaHastaSiguiente);
+                    cmd.Parameters.AddWithValue("@FechaHasta", DTFechaHasta.Value.Date.AddDays(1));
                 }
                 if (condiciones.Count > 0)
                     query += " WHERE " + string.Join(" AND ", condiciones);
@@ -154,12 +213,31 @@ namespace DobleCinco_BarberanCastillo
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
                     dgvVentas.DataSource = dt;
+                    AsegurarColumnaFactura();
+
+                    if (dt.Rows.Count == 0)
+                        MessageBox.Show("No se encontraron ventas con los filtros seleccionados.",
+                            "Sin resultados", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Ocurrió un error al buscar: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        // Restablece los filtros y vuelve a mostrar todas las ventas (las propias si es vendedor)
+        private void BLimpiar_Click(object sender, EventArgs e)
+        {
+            DTFechaDesde.Value = DateTime.Today;
+            DTFechaHasta.Value = DateTime.Today;
+            DTFechaDesde.Checked = false;   // sin filtro de fecha
+            DTFechaHasta.Checked = false;
+
+            if (!EsVendedor && CBVendedor.Items.Count > 0)
+                CBVendedor.SelectedIndex = 0;   // "Todos"
+
+            CargarDatos();
         }
 
         private void ChVentaPorProducto_Click(object sender, EventArgs e)

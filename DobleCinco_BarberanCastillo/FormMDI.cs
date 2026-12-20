@@ -61,13 +61,13 @@ namespace DobleCinco_BarberanCastillo
 
             // Visibilidad segun perfil: 1 = Gerente, 2 = Administrador, 3 = Vendedor
             btnUsuarios.Visible     = perfilUsuario == 1 || perfilUsuario == 2;
-            btnProductos.Visible    = perfilUsuario == 1 || perfilUsuario == 2;
+            btnProductos.Visible    = perfilUsuario == 2;
             btnClientes.Visible     = perfilUsuario == 2 || perfilUsuario == 3;
             btnVentas.Visible       = perfilUsuario == 3;
             btnReportes.Visible     = perfilUsuario == 1;
             btnRepProductos.Visible = perfilUsuario == 2;
             btnRepVentas.Visible    = perfilUsuario == 3;
-            btnBackUp.Visible       = perfilUsuario == 1;
+            btnBackUp.Visible       = perfilUsuario == 2;
 
             pnlNav.Controls.AddRange(new Control[]
             {

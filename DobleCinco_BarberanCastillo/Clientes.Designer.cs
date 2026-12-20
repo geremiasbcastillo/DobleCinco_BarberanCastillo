@@ -31,7 +31,6 @@ namespace DobleCinco_BarberanCastillo
             LDatos = new Label();
             BCancelar = new Button();
             BAceptar = new Button();
-            BEliminar = new Button();
             BModificar = new Button();
             BAgregar = new Button();
             TTelefono = new TextBox();
@@ -145,7 +144,6 @@ namespace DobleCinco_BarberanCastillo
             panelDatos.Controls.Add(BCancelar);
             panelDatos.Controls.Add(BAgregar);
             panelDatos.Controls.Add(BModificar);
-            panelDatos.Controls.Add(BEliminar);
             panelDatos.Dock = DockStyle.Bottom;
             panelDatos.Name = "panelDatos";
             panelDatos.Size = new Size(1200, 250);
@@ -485,25 +483,6 @@ namespace DobleCinco_BarberanCastillo
             BModificar.UseVisualStyleBackColor = false;
             BModificar.Click += BModificar_Click;
             // 
-            // BEliminar
-            // 
-            BEliminar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            BEliminar.BackColor = Color.White;
-            BEliminar.Cursor = Cursors.Hand;
-            BEliminar.FlatAppearance.BorderColor = Color.FromArgb(185, 28, 28);
-            BEliminar.FlatAppearance.BorderSize = 1;
-            BEliminar.FlatAppearance.MouseOverBackColor = Color.FromArgb(254, 242, 242);
-            BEliminar.FlatStyle = FlatStyle.Flat;
-            BEliminar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            BEliminar.ForeColor = Color.FromArgb(185, 28, 28);
-            BEliminar.Location = new Point(990, 146);
-            BEliminar.Name = "BEliminar";
-            BEliminar.Size = new Size(186, 40);
-            BEliminar.TabIndex = 18;
-            BEliminar.Text = "Eliminar";
-            BEliminar.UseVisualStyleBackColor = false;
-            BEliminar.Click += BEliminar_Click;
-            // 
             // Clientes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -562,6 +541,5 @@ namespace DobleCinco_BarberanCastillo
         private Button BCancelar;
         private Button BAgregar;
         private Button BModificar;
-        private Button BEliminar;
     }
 }

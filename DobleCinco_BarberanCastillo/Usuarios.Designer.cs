@@ -251,6 +251,7 @@ namespace DobleCinco_BarberanCastillo
             TBDniSearch.Size = new Size(160, 27);
             TBDniSearch.TabIndex = 2;
             TBDniSearch.Click += TBDniSearch_Click;
+            TBDniSearch.KeyPress += TDni_KeyPress;
             // 
             // label3
             // 
@@ -422,6 +423,7 @@ namespace DobleCinco_BarberanCastillo
             TDni.Name = "TDni";
             TDni.Size = new Size(250, 27);
             TDni.TabIndex = 11;
+            TDni.KeyPress += TDni_KeyPress;
             // 
             // LCorreo
             // 
@@ -497,6 +499,7 @@ namespace DobleCinco_BarberanCastillo
             TTelefono.Name = "TTelefono";
             TTelefono.Size = new Size(250, 27);
             TTelefono.TabIndex = 14;
+            TTelefono.KeyPress += TTelefono_KeyPress;
             // 
             // Direccion
             // 

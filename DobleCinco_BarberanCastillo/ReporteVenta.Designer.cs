@@ -34,9 +34,12 @@
             label4 = new Label();
             panel3 = new Panel();
             BGenerar = new Button();
+            BLimpiar = new Button();
             button1 = new Button();
             DTFechaHasta = new DateTimePicker();
             DTFechaDesde = new DateTimePicker();
+            CBVendedor = new ComboBox();
+            label5 = new Label();
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
@@ -333,11 +336,14 @@
             LDetTotal.TabIndex = 13;
             LDetTotal.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // panel3 (filtro por fecha)
+            // panel3 (filtros: fecha desde/hasta y vendedor)
             // 
             panel3.BackColor = Color.FromArgb(249, 250, 251);
             panel3.Controls.Add(BGenerar);
+            panel3.Controls.Add(BLimpiar);
             panel3.Controls.Add(button1);
+            panel3.Controls.Add(CBVendedor);
+            panel3.Controls.Add(label5);
             panel3.Controls.Add(DTFechaHasta);
             panel3.Controls.Add(DTFechaDesde);
             panel3.Controls.Add(label3);
@@ -345,7 +351,7 @@
             panel3.Controls.Add(label1);
             panel3.Location = new Point(24, 20);
             panel3.Name = "panel3";
-            panel3.Size = new Size(640, 112);
+            panel3.Size = new Size(850, 112);
             panel3.TabIndex = 0;
             // 
             // label1
@@ -374,6 +380,8 @@
             // DTFechaDesde
             // 
             DTFechaDesde.CalendarMonthBackground = Color.White;
+            DTFechaDesde.ShowCheckBox = true;
+            DTFechaDesde.Checked = false;
             DTFechaDesde.Font = new Font("Segoe UI", 11F);
             DTFechaDesde.Format = DateTimePickerFormat.Short;
             DTFechaDesde.Location = new Point(18, 72);
@@ -395,12 +403,35 @@
             // DTFechaHasta
             // 
             DTFechaHasta.CalendarMonthBackground = Color.White;
+            DTFechaHasta.ShowCheckBox = true;
+            DTFechaHasta.Checked = false;
             DTFechaHasta.Font = new Font("Segoe UI", 11F);
             DTFechaHasta.Format = DateTimePickerFormat.Short;
             DTFechaHasta.Location = new Point(228, 72);
             DTFechaHasta.Name = "DTFechaHasta";
             DTFechaHasta.Size = new Size(180, 27);
             DTFechaHasta.TabIndex = 1;
+            // 
+            // label5 (solo se ve si NO es vendedor)
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9.5F);
+            label5.ForeColor = Color.FromArgb(107, 114, 128);
+            label5.Location = new Point(436, 50);
+            label5.Name = "label5";
+            label5.Size = new Size(54, 15);
+            label5.TabIndex = 4;
+            label5.Text = "Vendedor";
+            // 
+            // CBVendedor (solo se ve si NO es vendedor)
+            // 
+            CBVendedor.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBVendedor.Font = new Font("Segoe UI", 11F);
+            CBVendedor.FormattingEnabled = true;
+            CBVendedor.Location = new Point(438, 72);
+            CBVendedor.Name = "CBVendedor";
+            CBVendedor.Size = new Size(170, 28);
+            CBVendedor.TabIndex = 2;
             // 
             // BGenerar
             // 
@@ -412,13 +443,31 @@
             BGenerar.FlatStyle = FlatStyle.Flat;
             BGenerar.Font = new Font("Segoe UI Semibold", 10F);
             BGenerar.ForeColor = Color.White;
-            BGenerar.Location = new Point(440, 70);
+            BGenerar.Location = new Point(622, 70);
             BGenerar.Name = "BGenerar";
-            BGenerar.Size = new Size(140, 32);
-            BGenerar.TabIndex = 2;
+            BGenerar.Size = new Size(100, 32);
+            BGenerar.TabIndex = 3;
             BGenerar.Text = "Generar";
             BGenerar.UseVisualStyleBackColor = false;
             BGenerar.Click += BGenerar_Click;
+            // 
+            // BLimpiar (restablece los filtros)
+            // 
+            BLimpiar.BackColor = Color.FromArgb(229, 231, 235);
+            BLimpiar.Cursor = Cursors.Hand;
+            BLimpiar.FlatAppearance.BorderSize = 0;
+            BLimpiar.FlatAppearance.MouseDownBackColor = Color.FromArgb(209, 213, 219);
+            BLimpiar.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
+            BLimpiar.FlatStyle = FlatStyle.Flat;
+            BLimpiar.Font = new Font("Segoe UI Semibold", 10F);
+            BLimpiar.ForeColor = Color.FromArgb(31, 41, 55);
+            BLimpiar.Location = new Point(732, 70);
+            BLimpiar.Name = "BLimpiar";
+            BLimpiar.Size = new Size(100, 32);
+            BLimpiar.TabIndex = 4;
+            BLimpiar.Text = "Limpiar";
+            BLimpiar.UseVisualStyleBackColor = false;
+            BLimpiar.Click += BLimpiar_Click;
             // 
             // button1
             // 
@@ -431,7 +480,7 @@
             button1.Location = new Point(564, 9);
             button1.Name = "button1";
             button1.Size = new Size(98, 34);
-            button1.TabIndex = 3;
+            button1.TabIndex = 5;
             button1.Text = "Generar";
             button1.UseVisualStyleBackColor = false;
             button1.Visible = false;
@@ -503,7 +552,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 244, 246);
-            ClientSize = new Size(1240, 810);
+            ClientSize = new Size(1400, 840);
             Controls.Add(panel2);
             Controls.Add(panel1);
             ForeColor = Color.FromArgb(31, 41, 55);
@@ -541,11 +590,14 @@
         private Button button1;
         private DateTimePicker DTFechaHasta;
         private DateTimePicker DTFechaDesde;
+        private ComboBox CBVendedor;
+        private Label label5;
         private Label label3;
         private BindingSource bindingSource1;
         private Label label4;
         private DataGridView dgvVentas;
         private Button BGenerar;
+        private Button BLimpiar;
         private Label LDetTitulo;
         private Label LDetVacio;
         private Label LCapNro;

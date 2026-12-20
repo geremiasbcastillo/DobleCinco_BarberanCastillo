@@ -105,6 +105,20 @@ namespace DobleCinco_BarberanCastillo
                 return false;
             }
 
+            if (!long.TryParse(TDni.Text.Trim(), out _))
+            {
+                MessageBox.Show("El DNI debe contener únicamente números.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                TDni.Focus();
+                return false;
+            }
+
+            if (!long.TryParse(TTelefono.Text.Trim(), out _))
+            {
+                MessageBox.Show("El teléfono debe contener únicamente números.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                TTelefono.Focus();
+                return false;
+            }
+
             string correo = TCorreo.Text.Trim();
             string patronCorreo = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             if (!Regex.IsMatch(correo, patronCorreo))

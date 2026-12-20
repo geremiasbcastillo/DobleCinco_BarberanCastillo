@@ -22,6 +22,7 @@ namespace DobleCinco_BarberanCastillo
         private void Clientes_Load(object sender, EventArgs e)
         {
             CargarDatos();
+            EstadoInicial();
         }
 
         private void CargarDatos()
@@ -43,6 +44,7 @@ namespace DobleCinco_BarberanCastillo
                 var dt = new DataTable();
                 da.Fill(dt);
                 dgvClientes.DataSource = dt;
+                dgvClientes.ClearSelection();
             }
             catch (Exception ex)
             {
@@ -50,19 +52,31 @@ namespace DobleCinco_BarberanCastillo
             }
         }
 
-        private void SetModoEdicion(bool editando)
+        private void EstadoInicial()
         {
-            TNombre.Enabled = editando;
-            TApellido.Enabled = editando;
-            TDni.Enabled = editando;
-            TDomicilio.Enabled = editando;
-            TTelefono.Enabled = editando;
+            HabilitarCampos(false);
+            BAgregar.Enabled = true;
+            BModificar.Enabled = idSeleccionado > 0;
+            BAceptar.Enabled = false;
+            BCancelar.Enabled = false;
+        }
 
-            BAgregar.Enabled = !editando;
-            BModificar.Enabled = !editando;
-            BEliminar.Enabled = !editando;
-            BAceptar.Enabled = editando;
-            BCancelar.Enabled = editando;
+        private void EstadoAccion(bool editaCampos)
+        {
+            HabilitarCampos(editaCampos);
+            BAgregar.Enabled = false;
+            BModificar.Enabled = false;
+            BAceptar.Enabled = true;
+            BCancelar.Enabled = true;
+        }
+
+        private void HabilitarCampos(bool habilitar)
+        {
+            TNombre.Enabled = habilitar;
+            TApellido.Enabled = habilitar;
+            TDni.Enabled = habilitar;
+            TDomicilio.Enabled = habilitar;
+            TTelefono.Enabled = habilitar;
         }
 
         private void LimpiarCampos()
@@ -73,6 +87,14 @@ namespace DobleCinco_BarberanCastillo
             TDomicilio.Clear();
             TTelefono.Clear();
             idSeleccionado = 0;
+        }
+
+        private void Finalizar()
+        {
+            LimpiarCampos();
+            accionActual = "";
+            EstadoInicial();
+            CargarDatos();
         }
 
         private bool ValidarCampos()
@@ -86,14 +108,30 @@ namespace DobleCinco_BarberanCastillo
                 MessageBox.Show("Todos los campos son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
+
+            if (!long.TryParse(TDni.Text.Trim(), out _))
+            {
+                MessageBox.Show("El DNI debe contener únicamente números.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                TDni.Focus();
+                return false;
+            }
+
+            if (!long.TryParse(TTelefono.Text.Trim(), out _))
+            {
+                MessageBox.Show("El teléfono debe contener únicamente números.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                TTelefono.Focus();
+                return false;
+            }
+
             return true;
         }
 
         private void BAgregar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
+            dgvClientes.ClearSelection();
             accionActual = "agregar";
-            SetModoEdicion(true);
+            EstadoAccion(true);
             TNombre.Focus();
         }
 
@@ -106,77 +144,42 @@ namespace DobleCinco_BarberanCastillo
             }
 
             accionActual = "modificar";
-            SetModoEdicion(true);
+            EstadoAccion(true);
             TNombre.Focus();
-        }
-
-        private void BEliminar_Click(object sender, EventArgs e)
-        {
-            if (idSeleccionado == 0)
-            {
-                MessageBox.Show("Seleccione un cliente de la grilla para eliminar.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            var confirmacion = MessageBox.Show(
-                $"¿Está seguro de que desea eliminar al cliente {TNombre.Text} {TApellido.Text}?",
-                "Confirmar eliminación",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirmacion != DialogResult.Yes) return;
-
-            using var conn = new SqlConnection(connectionString);
-            try
-            {
-                string query = "DELETE FROM Cliente WHERE id_cliente = @Id";
-                using var cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@Id", idSeleccionado);
-
-                conn.Open();
-                cmd.ExecuteNonQuery();
-
-                MessageBox.Show("Cliente eliminado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LimpiarCampos();
-                CargarDatos();
-            }
-            catch (SqlException ex) when (ex.Number == 547)
-            {
-                MessageBox.Show("No se puede eliminar este cliente porque tiene ventas registradas.", "No permitido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al eliminar cliente: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         private void BAceptar_Click(object sender, EventArgs e)
         {
-            if (!ValidarCampos()) return;
-
+            bool ok;
             switch (accionActual)
             {
                 case "agregar":
-                    AgregarCliente();
+                    ok = AgregarCliente();
                     break;
                 case "modificar":
-                    ModificarCliente();
+                    ok = ModificarCliente();
                     break;
                 default:
                     MessageBox.Show("No se ha seleccionado ninguna acción.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
             }
+
+            // Si falló una validación se queda editando para corregir
+            if (ok) Finalizar();
         }
 
         private void BCancelar_Click(object sender, EventArgs e)
         {
-            SetModoEdicion(false);
             LimpiarCampos();
             accionActual = "";
+            dgvClientes.ClearSelection();
+            EstadoInicial();
         }
 
-        private void AgregarCliente()
+        private bool AgregarCliente()
         {
+            if (!ValidarCampos()) return false;
+
             using var conn = new SqlConnection(connectionString);
             try
             {
@@ -189,7 +192,7 @@ namespace DobleCinco_BarberanCastillo
                     {
                         MessageBox.Show("El DNI ingresado ya está registrado. Por favor, ingrese uno diferente.", "DNI duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         TDni.Focus();
-                        return;
+                        return false;
                     }
                 }
 
@@ -206,19 +209,19 @@ namespace DobleCinco_BarberanCastillo
                 }
 
                 MessageBox.Show("Cliente agregado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LimpiarCampos();
-                SetModoEdicion(false);
-                accionActual = "";
-                CargarDatos();
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al agregar cliente: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
-        private void ModificarCliente()
+        private bool ModificarCliente()
         {
+            if (!ValidarCampos()) return false;
+
             using var conn = new SqlConnection(connectionString);
             try
             {
@@ -232,7 +235,7 @@ namespace DobleCinco_BarberanCastillo
                     {
                         MessageBox.Show("El DNI ingresado ya pertenece a otro cliente.", "DNI duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         TDni.Focus();
-                        return;
+                        return false;
                     }
                 }
 
@@ -255,14 +258,12 @@ namespace DobleCinco_BarberanCastillo
                 }
 
                 MessageBox.Show("Cliente modificado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LimpiarCampos();
-                SetModoEdicion(false);
-                accionActual = "";
-                CargarDatos();
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al modificar cliente: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
@@ -277,6 +278,7 @@ namespace DobleCinco_BarberanCastillo
             TDni.Text = fila.Cells["DNI"].Value?.ToString() ?? "";
             TDomicilio.Text = fila.Cells["Domicilio"].Value?.ToString() ?? "";
             TTelefono.Text = fila.Cells["Teléfono"].Value?.ToString() ?? "";
+            BModificar.Enabled = true;
         }
 
         private void BBuscar_Click(object sender, EventArgs e)
@@ -327,6 +329,12 @@ namespace DobleCinco_BarberanCastillo
                 var dt = new DataTable();
                 adapter.Fill(dt);
                 dgvClientes.DataSource = dt;
+                dgvClientes.ClearSelection();
+                if (string.IsNullOrEmpty(accionActual))
+                {
+                    LimpiarCampos();
+                    EstadoInicial();
+                }
             }
             catch (Exception ex)
             {
@@ -341,7 +349,10 @@ namespace DobleCinco_BarberanCastillo
             TBDniSearch.Clear();
             CargarDatos();
             if (string.IsNullOrEmpty(accionActual))
+            {
                 LimpiarCampos();
+                EstadoInicial();
+            }
         }
 
         private void SoloLetras_KeyPress(object sender, KeyPressEventArgs e)
