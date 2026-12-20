@@ -1,4 +1,4 @@
-﻿using System.Configuration;
+using System.Configuration;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.Windows.Forms.DataVisualization.Charting;
@@ -69,6 +69,14 @@ namespace DobleCinco_BarberanCastillo
                 BVerReportes.Visible = false;
                 BUsuarios.Visible = false;
                 pKpi4.Visible = false;
+
+                // La tarjeta de agotados ocupa el lugar de "Vendedor del mes"
+                // y se quita la 5ta columna para no dejar hueco.
+                tlpRoot.SetColumn(pKpi4, 4);
+                tlpRoot.SetColumn(pKpi5, 3);
+                for (int i = 0; i < 4; i++)
+                    tlpRoot.ColumnStyles[i] = new ColumnStyle(SizeType.Percent, 25F);
+                tlpRoot.ColumnStyles[4] = new ColumnStyle(SizeType.Absolute, 0F);
             }
         }
 
@@ -91,7 +99,7 @@ namespace DobleCinco_BarberanCastillo
         // ---------- Datos ----------
         private void CargarResumen()
         {
-            int cantidadHoy = 0, cantidadMes = 0, productosStockBajo = 0;
+            int cantidadHoy = 0, cantidadMes = 0, productosStockBajo = 0, productosAgotados = 0;
             decimal montoHoy = 0, montoMes = 0, montoVendedorMes = 0;
             string vendedorMes = "-";
 
@@ -125,11 +133,20 @@ namespace DobleCinco_BarberanCastillo
                 }
             }
 
-            // Productos con stock bajo
-            using (var cmd = new SqlCommand("SELECT COUNT(*) FROM producto WHERE cantidad_producto <= @umbral", conn))
+            // Productos con stock bajo (1..umbral) y productos agotados (0)
+            using (var cmd = new SqlCommand(
+                @"SELECT
+                    ISNULL(SUM(CASE WHEN cantidad_producto > 0 AND cantidad_producto <= @umbral THEN 1 ELSE 0 END), 0),
+                    ISNULL(SUM(CASE WHEN cantidad_producto <= 0 THEN 1 ELSE 0 END), 0)
+                  FROM producto", conn))
             {
                 cmd.Parameters.AddWithValue("@umbral", UMBRAL_STOCK_BAJO);
-                productosStockBajo = Convert.ToInt32(cmd.ExecuteScalar());
+                using var r = cmd.ExecuteReader();
+                if (r.Read())
+                {
+                    productosStockBajo = Convert.ToInt32(r.GetValue(0));
+                    productosAgotados = Convert.ToInt32(r.GetValue(1));
+                }
             }
 
             // Vendedor del mes (solo gerencia)
@@ -162,6 +179,11 @@ namespace DobleCinco_BarberanCastillo
 
             LKpi4Valor.Text = vendedorMes;
             LKpi4Detalle.Text = montoVendedorMes > 0 ? montoVendedorMes.ToString("C0", Ar) : "Sin datos";
+
+            LKpi5Valor.Text = productosAgotados.ToString();
+            LKpi5Valor.ForeColor = productosAgotados > 0
+                ? Color.FromArgb(220, 38, 38)
+                : Color.FromArgb(20, 83, 45);
         }
 
         private void CargarUltimasVentas()
@@ -214,7 +236,12 @@ namespace DobleCinco_BarberanCastillo
             cmd.Parameters.AddWithValue("@umbral", UMBRAL_STOCK_BAJO);
             using var r = cmd.ExecuteReader();
             while (r.Read())
-                dgvStockBajo.Rows.Add(r.GetValue(0), r.GetValue(1));
+            {
+                int idx = dgvStockBajo.Rows.Add(r.GetValue(0), r.GetValue(1));
+                // Los agotados (stock 0) se resaltan en rojo
+                if (Convert.ToInt32(r.GetValue(1)) <= 0)
+                    dgvStockBajo.Rows[idx].DefaultCellStyle.ForeColor = Color.FromArgb(220, 38, 38);
+            }
         }
 
         private void CargarGrafico()

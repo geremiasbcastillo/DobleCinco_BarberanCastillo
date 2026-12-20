@@ -14,6 +14,7 @@ namespace DobleCinco_BarberanCastillo
     {
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
         private static readonly CultureInfo Ar = new CultureInfo("es-AR");
+        private const int UMBRAL_STOCK_BAJO = 5;
 
         int idSeleccionado = 0;
         private string accionActual = ""; // "agregar", "modificar", "eliminar"
@@ -170,14 +171,26 @@ namespace DobleCinco_BarberanCastillo
             BEliminar.Enabled = true;
         }
 
-        // Productos dados de baja se pintan en rojo (igual que en Usuarios)
+        // Productos dados de baja o sin stock (0) en rojo; stock bajo (<= 5) en amarillo
         private void dataGridView1_RowPrePaint(object sender, DataGridViewRowPrePaintEventArgs e)
         {
-            var celda = dataGridView1.Rows[e.RowIndex].Cells["id_estado"].Value;
-            if (celda != null && int.TryParse(celda.ToString(), out int estado) && estado == 0)
+            var fila = dataGridView1.Rows[e.RowIndex];
+            var celdaEstado = fila.Cells["id_estado"].Value;
+            var celdaStock = fila.Cells["producto_stock"].Value;
+
+            bool dadoDeBaja = celdaEstado != null && int.TryParse(celdaEstado.ToString(), out int estado) && estado == 0;
+            int stock = -1;
+            bool tieneStock = celdaStock != null && int.TryParse(celdaStock.ToString(), out stock);
+
+            if (dadoDeBaja || (tieneStock && stock == 0))
             {
-                dataGridView1.Rows[e.RowIndex].DefaultCellStyle.BackColor = Color.DarkRed;
-                dataGridView1.Rows[e.RowIndex].DefaultCellStyle.ForeColor = Color.White;
+                fila.DefaultCellStyle.BackColor = Color.DarkRed;
+                fila.DefaultCellStyle.ForeColor = Color.White;
+            }
+            else if (tieneStock && stock <= UMBRAL_STOCK_BAJO)
+            {
+                fila.DefaultCellStyle.BackColor = Color.FromArgb(254, 240, 138);
+                fila.DefaultCellStyle.ForeColor = Color.Black;
             }
         }
 

@@ -46,6 +46,76 @@ namespace DobleCinco_BarberanCastillo
         private void Usuarios_Load(object sender, EventArgs e)
         {
             CargarDatos();
+            EstadoInicial();
+        }
+
+        private void EstadoInicial()
+        {
+            HabilitarCampos(false);
+            BAgregar.Enabled = true;
+            BModificar.Enabled = idSeleccionado > 0;
+            BEliminar.Enabled = idSeleccionado > 0;
+            BAceptar.Enabled = false;
+            BCancelar.Enabled = false;
+        }
+
+        private void EstadoAccion(bool editaCampos)
+        {
+            HabilitarCampos(editaCampos);
+            BAgregar.Enabled = false;
+            BModificar.Enabled = false;
+            BEliminar.Enabled = false;
+            BAceptar.Enabled = true;
+            BCancelar.Enabled = true;
+        }
+
+        private void HabilitarCampos(bool habilitar)
+        {
+            TNombre.Enabled = habilitar;
+            TApellido.Enabled = habilitar;
+            TCorreo.Enabled = habilitar;
+            TTelefono.Enabled = habilitar;
+            TContraseña.Enabled = habilitar;
+            TDni.Enabled = habilitar;
+            TDireccion.Enabled = habilitar;
+            cuPerfil2.Enabled = habilitar;
+            DTNacimiento.Enabled = habilitar;
+        }
+
+        private void Finalizar()
+        {
+            LimpiarCampos();
+            accionActual = "";
+            EstadoInicial();
+            CargarDatos();
+        }
+
+        private bool ValidarCamposObligatorios()
+        {
+            if (string.IsNullOrWhiteSpace(TNombre.Text) ||
+                string.IsNullOrWhiteSpace(TApellido.Text) ||
+                string.IsNullOrWhiteSpace(TDni.Text) ||
+                string.IsNullOrWhiteSpace(TCorreo.Text) ||
+                string.IsNullOrWhiteSpace(TContraseña.Text) ||
+                string.IsNullOrWhiteSpace(TTelefono.Text) ||
+                string.IsNullOrWhiteSpace(TDireccion.Text) ||
+                cuPerfil2.IdSeleccionado <= 0)
+            {
+                MessageBox.Show("Todos los campos son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            string correo = TCorreo.Text.Trim();
+            string patronCorreo = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+            if (!Regex.IsMatch(correo, patronCorreo))
+            {
+                MessageBox.Show("Ingrese un correo electrónico válido (ejemplo: usuario@dominio.com)",
+                                "Formato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                TCorreo.Focus();
+                return false;
+            }
+
+            return true;
         }
 
         private void CargarDatos()
@@ -80,42 +150,32 @@ namespace DobleCinco_BarberanCastillo
 
             if (dgvUsuarios.Columns.Contains("IdPerfil"))
                 dgvUsuarios.Columns["IdPerfil"].Visible = false;
+
+            dgvUsuarios.ClearSelection();
         }
 
         private void BAgregar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
+            dgvUsuarios.ClearSelection();
             accionActual = "agregar";
-            TNombre.Enabled = true;
-            TApellido.Enabled = true;
-            TCorreo.Enabled = true;
-            TTelefono.Enabled = true;
-            TContraseña.Enabled = true;
-            TDni.Enabled = true;
-            TDireccion.Enabled = true;
-            cuPerfil2.Enabled = true;
-            DTNacimiento.Enabled = true;
-
-            BAgregar.Enabled = false;
-            BEliminar.Enabled = false;
-            BModificar.Enabled = false;
-            BAceptar.Enabled = true;
-            BCancelar.Enabled = true;
-            CargarDatos();
+            EstadoAccion(true);
+            TNombre.Focus();
         }
 
-        private void AgregarUsuario()
+        private bool AgregarUsuario()
         {
+            if (!ValidarCamposObligatorios()) return false;
+
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
-
                 try
                 {
                     // 1. Verificar si el DNI o el correo ya existen
                     string checkQuery = "SELECT COUNT(*) FROM Usuario WHERE dni_usuario = @Dni OR correo_usuario = @Correo";
                     SqlCommand checkCmd = new SqlCommand(checkQuery, conn);
-                    checkCmd.Parameters.AddWithValue("@Dni", TDni.Text);
-                    checkCmd.Parameters.AddWithValue("@Correo", TCorreo.Text);
+                    checkCmd.Parameters.AddWithValue("@Dni", TDni.Text.Trim());
+                    checkCmd.Parameters.AddWithValue("@Correo", TCorreo.Text.Trim());
 
                     conn.Open();
                     int count = (int)checkCmd.ExecuteScalar();
@@ -123,13 +183,12 @@ namespace DobleCinco_BarberanCastillo
 
                     if (count > 0)
                     {
-                        // Verificar cuál de los dos campos está duplicado
                         string checkDni = "SELECT COUNT(*) FROM Usuario WHERE dni_usuario = @Dni";
                         string checkCorreo = "SELECT COUNT(*) FROM Usuario WHERE correo_usuario = @Correo";
                         SqlCommand cmdDni = new SqlCommand(checkDni, conn);
                         SqlCommand cmdCorreo = new SqlCommand(checkCorreo, conn);
-                        cmdDni.Parameters.AddWithValue("@Dni", TDni.Text);
-                        cmdCorreo.Parameters.AddWithValue("@Correo", TCorreo.Text);
+                        cmdDni.Parameters.AddWithValue("@Dni", TDni.Text.Trim());
+                        cmdCorreo.Parameters.AddWithValue("@Correo", TCorreo.Text.Trim());
 
                         conn.Open();
                         int dniDuplicado = (int)cmdDni.ExecuteScalar();
@@ -139,283 +198,202 @@ namespace DobleCinco_BarberanCastillo
                         if (dniDuplicado > 0 && correoDuplicado > 0)
                         {
                             MessageBox.Show("El DNI y el correo ingresados ya están registrados. Por favor, ingresa datos diferentes.", "Datos duplicados", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            TDni.Focus();
                         }
                         else if (dniDuplicado > 0)
                         {
                             MessageBox.Show("El DNI ingresado ya está registrado. Por favor, ingresa uno diferente.", "DNI duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            TDni.Focus();
                         }
                         else
                         {
                             MessageBox.Show("El correo ingresado ya está registrado. Por favor, ingresa uno diferente.", "Correo duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            TCorreo.Focus();
                         }
 
-                        TDni.Clear();
-                        TCorreo.Clear();
-                        TDni.Focus();
-                        return;
+                        return false;
                     }
-                    // Validar formato de correo electrónico
-                    string correo = TCorreo.Text.Trim();
 
-                    string patronCorreo = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+                    // 2. Insertar el usuario si no hay duplicados
+                    string query = "INSERT INTO Usuario (nombre_usuario, apellido_usuario, correo_usuario, telefono_usuario, dni_usuario, contraseña_usuario, direccion_usuario, id_perfil, id_estado, fecha_nacimiento_usuario) VALUES (@Nombre, @Apellido, @Correo, @Telefono, @Dni, @Contraseña, @Direccion, @Perfil, 1, @Fecha)";
+                    SqlCommand cmdInsert = new SqlCommand(query, conn);
+                    cmdInsert.Parameters.AddWithValue("@Nombre", TNombre.Text.Trim());
+                    cmdInsert.Parameters.AddWithValue("@Apellido", TApellido.Text.Trim());
+                    cmdInsert.Parameters.AddWithValue("@Correo", TCorreo.Text.Trim());
+                    cmdInsert.Parameters.AddWithValue("@Telefono", TTelefono.Text.Trim());
+                    cmdInsert.Parameters.AddWithValue("@Dni", TDni.Text.Trim());
+                    cmdInsert.Parameters.AddWithValue("@Contraseña", TContraseña.Text.Trim());
+                    cmdInsert.Parameters.AddWithValue("@Direccion", TDireccion.Text.Trim());
+                    cmdInsert.Parameters.AddWithValue("@Fecha", DTNacimiento.Value);
+                    cmdInsert.Parameters.AddWithValue("@Perfil", cuPerfil2.IdSeleccionado);
+                    conn.Open();
+                    cmdInsert.ExecuteNonQuery();
+                    conn.Close();
 
-                    if (!Regex.IsMatch(correo, patronCorreo))
-                    {
-                        MessageBox.Show("Ingrese un correo electrónico válido (ejemplo: usuario@dominio.com)",
-                                        "Formato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        TCorreo.Focus(); // Vuelve a enfocar el campo
-                    }
-                    else
-                    {
-                        // 2. Insertar el usuario si no hay duplicados
-                        string query = "INSERT INTO Usuario (nombre_usuario, apellido_usuario, correo_usuario, telefono_usuario, dni_usuario, contraseña_usuario, direccion_usuario, id_perfil, id_estado, fecha_nacimiento_usuario) VALUES (@Nombre, @Apellido, @Correo, @Telefono, @Dni, @Contraseña, @Direccion, @Perfil, 1, @Fecha)";
-                        SqlCommand cmdInsert = new SqlCommand(query, conn);
-                        cmdInsert.Parameters.AddWithValue("@Nombre", TNombre.Text);
-                        cmdInsert.Parameters.AddWithValue("@Apellido", TApellido.Text);
-                        cmdInsert.Parameters.AddWithValue("@Correo", TCorreo.Text);
-                        cmdInsert.Parameters.AddWithValue("@Telefono", TTelefono.Text);
-                        cmdInsert.Parameters.AddWithValue("@Dni", TDni.Text);
-                        cmdInsert.Parameters.AddWithValue("@Contraseña", TContraseña.Text);
-                        cmdInsert.Parameters.AddWithValue("@Direccion", TDireccion.Text);
-                        cmdInsert.Parameters.AddWithValue("@Fecha", DTNacimiento.Value);
-                        cmdInsert.Parameters.AddWithValue("@Perfil", cuPerfil2.IdSeleccionado.ToString());
-                        conn.Open();
-                        cmdInsert.ExecuteNonQuery();
-                        conn.Close();
-                        LimpiarCampos();
-                        accionActual = "";
-                        TNombre.Enabled = false;
-                        TApellido.Enabled = false;
-                        TCorreo.Enabled = false;
-                        TTelefono.Enabled = false;
-                        TContraseña.Enabled = false;
-                        TDni.Enabled = false;
-                        TDireccion.Enabled = false;
-                        cuPerfil2.Enabled = false;
-                        DTNacimiento.Enabled = false;
-
-                        BAgregar.Enabled = true;
-                        BEliminar.Enabled = true;
-                        BModificar.Enabled = true;
-                        BAceptar.Enabled = true;
-                        BCancelar.Enabled = true;
-                    }
+                    MessageBox.Show("Usuario agregado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return true;
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error al agregar usuario: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    LimpiarCampos();
+                    return false;
                 }
             }
         }
 
-        private void ModificarUsuario()
+        private bool ModificarUsuario()
         {
-            string correo = TCorreo.Text.Trim();
+            if (!ValidarCamposObligatorios()) return false;
 
-            string patronCorreo = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-
-
-            if (!Regex.IsMatch(correo, patronCorreo))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                MessageBox.Show("Ingrese un correo electrónico válido (ejemplo: usuario@dominio.com)",
-                                "Formato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                TCorreo.Focus(); // Vuelve a enfocar el campo
+                try
+                {
+                    string checkQuery = "SELECT COUNT(*) FROM Usuario WHERE (dni_usuario = @Dni OR correo_usuario = @Correo) AND id_usuario != @IdUsuario";
+                    SqlCommand checkCmd = new SqlCommand(checkQuery, conn);
+                    checkCmd.Parameters.AddWithValue("@Dni", TDni.Text.Trim());
+                    checkCmd.Parameters.AddWithValue("@Correo", TCorreo.Text.Trim());
+                    checkCmd.Parameters.AddWithValue("@IdUsuario", idSeleccionado);
+
+                    conn.Open();
+                    int count = (int)checkCmd.ExecuteScalar();
+                    conn.Close();
+
+                    if (count > 0)
+                    {
+                        string checkDni = "SELECT COUNT(*) FROM Usuario WHERE dni_usuario = @Dni AND id_usuario != @IdUsuario";
+                        string checkCorreo = "SELECT COUNT(*) FROM Usuario WHERE correo_usuario = @Correo AND id_usuario != @IdUsuario";
+                        SqlCommand cmdDni = new SqlCommand(checkDni, conn);
+                        SqlCommand cmdCorreo = new SqlCommand(checkCorreo, conn);
+                        cmdDni.Parameters.AddWithValue("@Dni", TDni.Text.Trim());
+                        cmdCorreo.Parameters.AddWithValue("@Correo", TCorreo.Text.Trim());
+                        cmdDni.Parameters.AddWithValue("@IdUsuario", idSeleccionado);
+                        cmdCorreo.Parameters.AddWithValue("@IdUsuario", idSeleccionado);
+
+                        conn.Open();
+                        int dniDuplicado = (int)cmdDni.ExecuteScalar();
+                        int correoDuplicado = (int)cmdCorreo.ExecuteScalar();
+                        conn.Close();
+
+                        if (dniDuplicado > 0 && correoDuplicado > 0)
+                        {
+                            MessageBox.Show("El DNI y el correo ingresados ya están registrados. Por favor, ingresa datos diferentes.", "Datos duplicados", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            TDni.Focus();
+                        }
+                        else if (dniDuplicado > 0)
+                        {
+                            MessageBox.Show("El DNI ingresado ya está registrado. Por favor, ingresa uno diferente.", "DNI duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            TDni.Focus();
+                        }
+                        else
+                        {
+                            MessageBox.Show("El correo ingresado ya está registrado. Por favor, ingresa uno diferente.", "Correo duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            TCorreo.Focus();
+                        }
+                        return false;
+                    }
+
+                    string query = "UPDATE Usuario SET nombre_usuario=@Nombre, apellido_usuario=@Apellido, correo_usuario=@Correo, telefono_usuario=@Telefono, dni_usuario=@Dni, contraseña_usuario=@Contraseña, direccion_usuario=@Direccion, fecha_nacimiento_usuario=@Fecha, id_perfil=@Perfil WHERE id_usuario=@Id";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@Nombre", TNombre.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Apellido", TApellido.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Correo", TCorreo.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Telefono", TTelefono.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Dni", TDni.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Contraseña", TContraseña.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Direccion", TDireccion.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Fecha", DTNacimiento.Value);
+                    cmd.Parameters.AddWithValue("@Perfil", cuPerfil2.IdSeleccionado);
+                    cmd.Parameters.AddWithValue("@Id", idSeleccionado);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                    conn.Close();
+
+                    MessageBox.Show("Usuario modificado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al modificar usuario: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
             }
-            else
+        }
+
+        private bool EliminarUsuario()
+        {
+            try
             {
+                int estadoUsuario = -1;
                 using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                    try
+                    string query = "SELECT id_estado FROM Usuario WHERE id_usuario=@Id";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@Id", idSeleccionado);
+                    conn.Open();
+                    var result = cmd.ExecuteScalar();
+                    if (result == null)
                     {
-
-                        string checkQuery = "SELECT COUNT(*) FROM Usuario WHERE (dni_usuario = @Dni OR correo_usuario = @Correo) AND id_usuario != @IdUsuario";
-                        SqlCommand checkCmd = new SqlCommand(checkQuery, conn);
-                        checkCmd.Parameters.AddWithValue("@Dni", TDni.Text);
-                        checkCmd.Parameters.AddWithValue("@Correo", TCorreo.Text);
-                        checkCmd.Parameters.AddWithValue("@IdUsuario", idSeleccionado); // Aquí se pasa el ID
-
-                        conn.Open();
-                        int count = (int)checkCmd.ExecuteScalar();
-                        conn.Close();
-
-                        if (count > 0)
-                        {
-                            // Verificar cuál de los dos campos está duplicado
-                            string checkDni = "SELECT COUNT(*) FROM Usuario WHERE dni_usuario = @Dni AND id_usuario != @IdUsuario";
-                            string checkCorreo = "SELECT COUNT(*) FROM Usuario WHERE correo_usuario = @Correo AND id_usuario != @IdUsuario";
-                            SqlCommand cmdDni = new SqlCommand(checkDni, conn);
-                            SqlCommand cmdCorreo = new SqlCommand(checkCorreo, conn);
-                            cmdDni.Parameters.AddWithValue("@Dni", TDni.Text);
-                            cmdCorreo.Parameters.AddWithValue("@Correo", TCorreo.Text);
-                            cmdDni.Parameters.AddWithValue("@IdUsuario", idSeleccionado);
-                            cmdCorreo.Parameters.AddWithValue("@IdUsuario", idSeleccionado);
-
-                            conn.Open();
-                            int dniDuplicado = (int)cmdDni.ExecuteScalar();
-                            int correoDuplicado = (int)cmdCorreo.ExecuteScalar();
-                            conn.Close();
-
-                            if (dniDuplicado > 0 && correoDuplicado > 0)
-                            {
-                                MessageBox.Show("El DNI y el correo ingresados ya están registrados. Por favor, ingresa datos diferentes.", "Datos duplicados", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                TDni.Clear();
-                                TCorreo.Clear();
-                                TDni.Focus();
-                            }
-                            else if (dniDuplicado > 0)
-                            {
-                                MessageBox.Show("El DNI ingresado ya está registrado. Por favor, ingresa uno diferente.", "DNI duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                TDni.Clear();
-                                TDni.Focus();
-                            }
-                            else
-                            {
-                                MessageBox.Show("El correo ingresado ya está registrado. Por favor, ingresa uno diferente.", "Correo duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                TCorreo.Clear();
-                                TCorreo.Focus();
-                            }
-                            return;
-                        }
-
-                        string query = "UPDATE Usuario SET nombre_usuario=@Nombre, apellido_usuario=@Apellido, correo_usuario=@Correo, telefono_usuario=@Telefono, dni_usuario=@Dni,contraseña_usuario=@Contraseña, direccion_usuario=@Direccion, fecha_nacimiento_usuario=@Fecha, id_perfil=@Perfil WHERE id_usuario=@Id";
-                        SqlCommand cmd = new SqlCommand(query, conn);
-                        cmd.Parameters.AddWithValue("@Nombre", TNombre.Text);
-                        cmd.Parameters.AddWithValue("@Apellido", TApellido.Text);
-                        cmd.Parameters.AddWithValue("@Correo", TCorreo.Text);
-                        cmd.Parameters.AddWithValue("@Telefono", TTelefono.Text);
-                        cmd.Parameters.AddWithValue("@Dni", TDni.Text);
-                        cmd.Parameters.AddWithValue("@Contraseña", TContraseña.Text);
-                        cmd.Parameters.AddWithValue("@Direccion", TDireccion.Text);
-                        cmd.Parameters.AddWithValue("@Fecha", DTNacimiento.Value);
-                        cmd.Parameters.AddWithValue("@Perfil", cuPerfil2.IdSeleccionado);
-                        cmd.Parameters.AddWithValue("@Id", idSeleccionado);
-
-                        conn.Open();
-                        cmd.ExecuteNonQuery();
-                        conn.Close();
-                        LimpiarCampos();
-                        accionActual = "";
-                        TNombre.Enabled = false;
-                        TApellido.Enabled = false;
-                        TCorreo.Enabled = false;
-                        TTelefono.Enabled = false;
-                        TContraseña.Enabled = false;
-                        TDni.Enabled = false;
-                        TDireccion.Enabled = false;
-                        cuPerfil2.Enabled = false;
-                        DTNacimiento.Enabled = false;
-
-                        BAgregar.Enabled = true;
-                        BEliminar.Enabled = true;
-                        BModificar.Enabled = true;
-                        BAceptar.Enabled = true;
-                        BCancelar.Enabled = true;
+                        MessageBox.Show("El usuario ya no existe.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return true;
                     }
-                    catch (Exception ex)
+                    if (int.TryParse(result.ToString(), out int estado))
                     {
-                        MessageBox.Show("Error al modificar usuario: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        estadoUsuario = estado;
                     }
                 }
-                LimpiarCampos();
-            }
-        }
 
-        private void EliminarUsuario()
-        {
-            int estadoUsuario = -1;
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                string query = "SELECT id_estado FROM Usuario WHERE id_usuario=@Id";
-                SqlCommand cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@Id", idSeleccionado);
-                conn.Open();
-                var result = cmd.ExecuteScalar();
-                if (result != null && int.TryParse(result.ToString(), out int estado))
+                int nuevoEstado = (estadoUsuario == 1) ? 0 : 1;
+                string accion = nuevoEstado == 0 ? "baja" : "alta";
+
+                var confirmar = MessageBox.Show($"¿Dar de {accion} al usuario \"{TNombre.Text} {TApellido.Text}\"?",
+                    "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (confirmar != DialogResult.Yes) return false;
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                    estadoUsuario = estado;
+                    string query = "UPDATE Usuario SET id_estado=@NuevoEstado WHERE id_usuario=@Id";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@NuevoEstado", nuevoEstado);
+                    cmd.Parameters.AddWithValue("@Id", idSeleccionado);
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
                 }
-                conn.Close();
 
+                return true;
             }
-
-            int nuevoEstado = (estadoUsuario == 1) ? 0 : 1;
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            catch (Exception ex)
             {
-                string query = "UPDATE Usuario SET id_estado=@NuevoEstado WHERE id_usuario=@Id";
-                SqlCommand cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@NuevoEstado", nuevoEstado);
-                cmd.Parameters.AddWithValue("@Id", idSeleccionado);
-                conn.Open();
-                cmd.ExecuteNonQuery();
-                conn.Close();
-                LimpiarCampos();
-                accionActual = "";
-                TNombre.Enabled = false;
-                TApellido.Enabled = false;
-                TCorreo.Enabled = false;
-                TTelefono.Enabled = false;
-                TContraseña.Enabled = false;
-                TDni.Enabled = false;
-                TDireccion.Enabled = false;
-                cuPerfil2.Enabled = false;
-                DTNacimiento.Enabled = false;
-
-                BAgregar.Enabled = true;
-                BEliminar.Enabled = true;
-                BModificar.Enabled = true;
-                BAceptar.Enabled = true;
-                BCancelar.Enabled = true;
+                MessageBox.Show("Error al cambiar el estado del usuario: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
 
         private void BModificar_Click(object sender, EventArgs e)
         {
-
-            if (idSeleccionado == null || idSeleccionado == 0)
+            if (idSeleccionado == 0)
             {
-                MessageBox.Show("El control de perfil no está inicializado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione un usuario de la grilla para modificar.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             accionActual = "modificar";
-
-            TNombre.Enabled = true;
-            TApellido.Enabled = true;
-            TCorreo.Enabled = true;
-            TTelefono.Enabled = true;
-            TContraseña.Enabled = true;
-            TDni.Enabled = true;
-            TDireccion.Enabled = true;
-            cuPerfil2.Enabled = true;
-            DTNacimiento.Enabled = true;
-
-            BAgregar.Enabled = false;
-            BEliminar.Enabled = false;
-            BModificar.Enabled = false;
-            BAceptar.Enabled = true;
-            BCancelar.Enabled = true;
-
-            // Validar formato de correo electrónico
-
-            CargarDatos();
+            EstadoAccion(true);
+            TNombre.Focus();
         }
 
         private void BEliminar_Click(object sender, EventArgs e)
         {
             if (idSeleccionado == 0)
             {
-                MessageBox.Show("Seleccione un usuario para eliminar.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Seleccione un usuario de la grilla.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             accionActual = "eliminar";
-
-
-
-            CargarDatos();
+            EstadoAccion(false); // los campos quedan bloqueados, solo se confirma
         }
 
 
@@ -489,21 +467,21 @@ namespace DobleCinco_BarberanCastillo
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
-            {
-                DataGridViewRow fila = dgvUsuarios.Rows[e.RowIndex];
-                idSeleccionado = Convert.ToInt32(fila.Cells["Id"].Value);
-                TNombre.Text = fila.Cells["Nombre"].Value.ToString();
-                TApellido.Text = fila.Cells["Apellido"].Value.ToString();
-                TCorreo.Text = fila.Cells["Correo"].Value.ToString();
-                TTelefono.Text = fila.Cells["Teléfono"].Value.ToString();
-                TContraseña.Text = fila.Cells["Contraseña"].Value.ToString();
-                TDni.Text = fila.Cells["DNI"].Value.ToString();
-                TDireccion.Text = fila.Cells["Dirección"].Value.ToString();
-                cuPerfil2.IdSeleccionado = Convert.ToInt32(fila.Cells["IdPerfil"].Value);
-                // DTNacimiento no se está cargando porque no está en el DataGridView
+            // Mientras hay una acción en curso no se cambia el usuario elegido
+            if (e.RowIndex < 0 || accionActual != "") return;
 
-            }
+            DataGridViewRow fila = dgvUsuarios.Rows[e.RowIndex];
+            idSeleccionado = Convert.ToInt32(fila.Cells["Id"].Value);
+            TNombre.Text = fila.Cells["Nombre"].Value.ToString();
+            TApellido.Text = fila.Cells["Apellido"].Value.ToString();
+            TCorreo.Text = fila.Cells["Correo"].Value.ToString();
+            TTelefono.Text = fila.Cells["Teléfono"].Value.ToString();
+            TContraseña.Text = fila.Cells["Contraseña"].Value.ToString();
+            TDni.Text = fila.Cells["DNI"].Value.ToString();
+            TDireccion.Text = fila.Cells["Dirección"].Value.ToString();
+            cuPerfil2.IdSeleccionado = Convert.ToInt32(fila.Cells["IdPerfil"].Value);
+            BModificar.Enabled = true;
+            BEliminar.Enabled = true;
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -513,45 +491,34 @@ namespace DobleCinco_BarberanCastillo
 
         private void BAceptar_Click(object sender, EventArgs e)
         {
+            bool ok;
             switch (accionActual)
             {
                 case "agregar":
-                    AgregarUsuario();
+                    ok = AgregarUsuario();
                     break;
                 case "modificar":
-                    ModificarUsuario();
+                    ok = ModificarUsuario();
                     break;
                 case "eliminar":
-                    EliminarUsuario();
+                    ok = EliminarUsuario();
                     break;
                 default:
                     MessageBox.Show("No se ha seleccionado ninguna acción.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
             }
-            CargarDatos();
 
+            // Si falló una validación se queda editando para corregir
+            if (ok) Finalizar();
         }
         private string accionActual = ""; // "agregar", "modificar", "eliminar"
 
         private void BCancelar_Click(object sender, EventArgs e)
         {
-            TNombre.Enabled = false;
-            TApellido.Enabled = false;
-            TCorreo.Enabled = false;
-            TTelefono.Enabled = false;
-            TContraseña.Enabled = false;
-            TDni.Enabled = false;
-            TDireccion.Enabled = false;
-            cuPerfil2.Enabled = false;
-            DTNacimiento.Enabled = false;
-
-            BAgregar.Enabled = true;
-            BEliminar.Enabled = true;
-            BModificar.Enabled = true;
-            BAceptar.Enabled = true;
-            BCancelar.Enabled = true;
             LimpiarCampos();
             accionActual = "";
+            dgvUsuarios.ClearSelection();
+            EstadoInicial();
         }
 
         //FILTROS
@@ -642,6 +609,16 @@ namespace DobleCinco_BarberanCastillo
 
             if (dgvUsuarios.Columns.Contains("Estado"))
                 dgvUsuarios.Columns["Estado"].Visible = false;
+
+            if (dgvUsuarios.Columns.Contains("IdPerfil"))
+                dgvUsuarios.Columns["IdPerfil"].Visible = false;
+
+            dgvUsuarios.ClearSelection();
+            if (accionActual == "")
+            {
+                LimpiarCampos();
+                EstadoInicial();
+            }
         }
 
         // Evento para el botón "Limpiar Filtros"
@@ -655,7 +632,11 @@ namespace DobleCinco_BarberanCastillo
 
             // Recargar la grilla con todos los datos
             CargarDatos();
-            LimpiarCampos(); // Llama a tu método para limpiar los campos de datos inferiores
+            if (accionActual == "")
+            {
+                LimpiarCampos();
+                EstadoInicial();
+            }
         }
 
         private void TBDniSearch_Click(object sender, EventArgs e)

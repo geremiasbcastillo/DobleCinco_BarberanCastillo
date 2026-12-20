@@ -1,4 +1,4 @@
-﻿namespace DobleCinco_BarberanCastillo
+namespace DobleCinco_BarberanCastillo
 {
     partial class Home
     {
@@ -56,6 +56,10 @@
             LKpi4Titulo = new Label();
             LKpi4Valor = new Label();
             LKpi4Detalle = new Label();
+            pKpi5 = new Panel();
+            LKpi5Titulo = new Label();
+            LKpi5Valor = new Label();
+            LKpi5Detalle = new Label();
             LAccesos = new Label();
             BNuevaVenta = new Button();
             BAgregarProducto = new Button();
@@ -74,6 +78,7 @@
             pKpi2.SuspendLayout();
             pKpi3.SuspendLayout();
             pKpi4.SuspendLayout();
+            pKpi5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvUltimasVentas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvStockBajo).BeginInit();
             ((System.ComponentModel.ISupportInitialize)CHVentas7Dias).BeginInit();
@@ -112,15 +117,17 @@
             // 
             // tlpRoot
             // 
-            tlpRoot.ColumnCount = 4;
-            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tlpRoot.ColumnCount = 5;
+            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tlpRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
             tlpRoot.Controls.Add(pKpi1, 0, 0);
             tlpRoot.Controls.Add(pKpi2, 1, 0);
             tlpRoot.Controls.Add(pKpi3, 2, 0);
             tlpRoot.Controls.Add(pKpi4, 3, 0);
+            tlpRoot.Controls.Add(pKpi5, 4, 0);
             tlpRoot.Controls.Add(LAccesos, 0, 1);
             tlpRoot.Controls.Add(BNuevaVenta, 0, 2);
             tlpRoot.Controls.Add(BAgregarProducto, 1, 2);
@@ -146,11 +153,13 @@
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tlpRoot.Size = new Size(1200, 704);
             tlpRoot.TabIndex = 0;
-            tlpRoot.SetColumnSpan(LAccesos, 4);
+            tlpRoot.SetColumnSpan(LAccesos, 5);
             tlpRoot.SetColumnSpan(LUltimasVentas, 3);
             tlpRoot.SetColumnSpan(dgvUltimasVentas, 3);
-            tlpRoot.SetColumnSpan(LGrafico, 4);
-            tlpRoot.SetColumnSpan(CHVentas7Dias, 4);
+            tlpRoot.SetColumnSpan(LStockBajo, 2);
+            tlpRoot.SetColumnSpan(dgvStockBajo, 2);
+            tlpRoot.SetColumnSpan(LGrafico, 5);
+            tlpRoot.SetColumnSpan(CHVentas7Dias, 5);
             // 
             // pKpi1
             // 
@@ -285,7 +294,7 @@
             pKpi4.Controls.Add(LKpi4Valor);
             pKpi4.Controls.Add(LKpi4Titulo);
             pKpi4.Dock = DockStyle.Fill;
-            pKpi4.Margin = new Padding(0);
+            pKpi4.Margin = new Padding(0, 0, 16, 0);
             pKpi4.Name = "pKpi4";
             pKpi4.TabIndex = 3;
             // 
@@ -319,6 +328,48 @@
             LKpi4Detalle.Size = new Size(240, 18);
             LKpi4Detalle.TabIndex = 2;
             LKpi4Detalle.Text = "Sin datos";
+            // 
+            // pKpi5 (productos agotados)
+            // 
+            pKpi5.BackColor = Color.FromArgb(249, 250, 251);
+            pKpi5.Controls.Add(LKpi5Detalle);
+            pKpi5.Controls.Add(LKpi5Valor);
+            pKpi5.Controls.Add(LKpi5Titulo);
+            pKpi5.Dock = DockStyle.Fill;
+            pKpi5.Margin = new Padding(0);
+            pKpi5.Name = "pKpi5";
+            pKpi5.TabIndex = 12;
+            // 
+            // LKpi5Titulo
+            // 
+            LKpi5Titulo.Font = new Font("Segoe UI", 9.5F);
+            LKpi5Titulo.ForeColor = Color.FromArgb(107, 114, 128);
+            LKpi5Titulo.Location = new Point(16, 12);
+            LKpi5Titulo.Name = "LKpi5Titulo";
+            LKpi5Titulo.Size = new Size(240, 20);
+            LKpi5Titulo.TabIndex = 0;
+            LKpi5Titulo.Text = "Productos agotados";
+            // 
+            // LKpi5Valor
+            // 
+            LKpi5Valor.AutoEllipsis = true;
+            LKpi5Valor.Font = new Font("Segoe UI Semibold", 20F);
+            LKpi5Valor.ForeColor = Color.FromArgb(220, 38, 38);
+            LKpi5Valor.Location = new Point(14, 32);
+            LKpi5Valor.Name = "LKpi5Valor";
+            LKpi5Valor.Size = new Size(240, 38);
+            LKpi5Valor.TabIndex = 1;
+            LKpi5Valor.Text = "0";
+            // 
+            // LKpi5Detalle
+            // 
+            LKpi5Detalle.Font = new Font("Segoe UI", 9F);
+            LKpi5Detalle.ForeColor = Color.FromArgb(107, 114, 128);
+            LKpi5Detalle.Location = new Point(16, 72);
+            LKpi5Detalle.Name = "LKpi5Detalle";
+            LKpi5Detalle.Size = new Size(240, 18);
+            LKpi5Detalle.TabIndex = 2;
+            LKpi5Detalle.Text = "Sin stock";
             // 
             // LAccesos
             // 
@@ -393,7 +444,7 @@
             BUsuarios.FlatStyle = FlatStyle.Flat;
             BUsuarios.Font = new Font("Segoe UI Semibold", 10.5F);
             BUsuarios.ForeColor = Color.FromArgb(31, 41, 55);
-            BUsuarios.Margin = new Padding(0, 4, 0, 4);
+            BUsuarios.Margin = new Padding(0, 4, 16, 4);
             BUsuarios.Name = "BUsuarios";
             BUsuarios.TabIndex = 5;
             BUsuarios.Text = "Gestionar usuarios";
@@ -418,7 +469,7 @@
             LStockBajo.Margin = new Padding(0, 0, 0, 6);
             LStockBajo.Name = "LStockBajo";
             LStockBajo.TabIndex = 7;
-            LStockBajo.Text = "Stock bajo";
+            LStockBajo.Text = "Stock bajo y agotados";
             LStockBajo.TextAlign = ContentAlignment.BottomLeft;
             // 
             // dgvUltimasVentas
@@ -568,6 +619,7 @@
             pKpi2.ResumeLayout(false);
             pKpi3.ResumeLayout(false);
             pKpi4.ResumeLayout(false);
+            pKpi5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvUltimasVentas).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvStockBajo).EndInit();
             ((System.ComponentModel.ISupportInitialize)CHVentas7Dias).EndInit();
@@ -596,6 +648,10 @@
         private Label LKpi4Titulo;
         private Label LKpi4Valor;
         private Label LKpi4Detalle;
+        private Panel pKpi5;
+        private Label LKpi5Titulo;
+        private Label LKpi5Valor;
+        private Label LKpi5Detalle;
         private Label LAccesos;
         private Button BNuevaVenta;
         private Button BAgregarProducto;
