@@ -7,6 +7,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -301,6 +302,77 @@ namespace DobleCinco_BarberanCastillo
 
                 MessageBox.Show("Factura PDF generada correctamente.", "PDF", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        private static readonly CultureInfo Ar = new CultureInfo("es-AR");
+
+        // Se dispara al cambiar la fila seleccionada del listado
+        private void dgvVentas_SelectionChanged(object sender, EventArgs e)
+        {
+            var fila = dgvVentas.CurrentRow;
+            if (fila == null || !dgvVentas.Columns.Contains("Nro Venta") || fila.Cells["Nro Venta"].Value == null)
+            {
+                LimpiarDetalle();
+                return;
+            }
+
+            int idVenta = Convert.ToInt32(fila.Cells["Nro Venta"].Value);
+
+            LDetNro.Text = "#" + idVenta;
+            LDetFecha.Text = Convert.ToDateTime(fila.Cells["Fecha"].Value).ToString("dd/MM/yyyy HH:mm");
+            LDetVendedor.Text = fila.Cells["Vendedor"].Value?.ToString();
+            LDetCliente.Text = fila.Cells["Cliente"].Value?.ToString();
+
+            CargarDetalleVenta(idVenta);
+        }
+
+        private void CargarDetalleVenta(int idVenta)
+        {
+            dgvDetalle.Rows.Clear();
+            decimal total = 0;
+
+            try
+            {
+                using var conn = new SqlConnection(connectionString);
+                conn.Open();
+                using var cmd = new SqlCommand(@"
+                    SELECT p.nombre_producto, d.cantidad_detalle, d.precio_detalle
+                    FROM detalle_ventas d
+                    INNER JOIN producto p ON p.id_producto = d.id_producto
+                    WHERE d.id_ventas = @idVenta
+                    ORDER BY p.nombre_producto", conn);
+                cmd.Parameters.AddWithValue("@idVenta", idVenta);
+
+                using var r = cmd.ExecuteReader();
+                while (r.Read())
+                {
+                    string producto = r.GetString(0);
+                    int cantidad = Convert.ToInt32(r.GetValue(1));
+                    decimal precio = Convert.ToDecimal(r.GetValue(2));
+                    decimal subtotal = cantidad * precio;
+                    total += subtotal;
+
+                    dgvDetalle.Rows.Add(producto, cantidad, precio.ToString("C0", Ar), subtotal.ToString("C0", Ar));
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar el detalle: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            LDetTotal.Text = total.ToString("C0", Ar);
+            LDetVacio.Visible = false;
+        }
+
+        private void LimpiarDetalle()
+        {
+            LDetNro.Text = "";
+            LDetFecha.Text = "";
+            LDetVendedor.Text = "";
+            LDetCliente.Text = "";
+            LDetTotal.Text = "";
+            dgvDetalle.Rows.Clear();
+            LDetVacio.Visible = true;
         }
     }
 }

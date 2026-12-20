@@ -136,14 +136,12 @@ namespace DobleCinco_BarberanCastillo
 
         private void ConfigurarDgvDetalleVenta()
         {
-            dgvDetalleVenta.ReadOnly = false;
+            dgvDetalleVenta.ReadOnly = true;
 
             dgvDetalleVenta.Columns["id_producto"].ReadOnly = true;
             dgvDetalleVenta.Columns["producto_descripcion"].ReadOnly = true;
-            dgvDetalleVenta.Columns["producto_cantidad"].ReadOnly = false;
+            dgvDetalleVenta.Columns["producto_cantidad"].ReadOnly = true;
             dgvDetalleVenta.Columns["producto_precio"].ReadOnly = true;
-
-            dgvDetalleVenta.EditMode = DataGridViewEditMode.EditOnEnter;
 
             // Columna con el botón para sacar del carrito
             var colQuitar = new DataGridViewButtonColumn
