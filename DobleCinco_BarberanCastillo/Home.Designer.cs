@@ -38,8 +38,6 @@
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             panel1 = new Panel();
             LBienvenida = new Label();
-            LRol = new Label();
-            BCerrarSesion = new Button();
             panelCard = new Panel();
             tlpRoot = new TableLayoutPanel();
             pKpi1 = new Panel();
@@ -84,8 +82,6 @@
             // panel1 (header)
             // 
             panel1.BackColor = Color.FromArgb(20, 83, 45);
-            panel1.Controls.Add(BCerrarSesion);
-            panel1.Controls.Add(LRol);
             panel1.Controls.Add(LBienvenida);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(20, 20);
@@ -103,36 +99,6 @@
             LBienvenida.Size = new Size(120, 32);
             LBienvenida.TabIndex = 0;
             LBienvenida.Text = "Hola, Usuario";
-            // 
-            // LRol
-            // 
-            LRol.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            LRol.Font = new Font("Segoe UI", 10.5F);
-            LRol.ForeColor = Color.FromArgb(187, 247, 208);
-            LRol.Location = new Point(868, 21);
-            LRol.Name = "LRol";
-            LRol.Size = new Size(150, 24);
-            LRol.TabIndex = 1;
-            LRol.Text = "Rol";
-            LRol.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // BCerrarSesion
-            // 
-            BCerrarSesion.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            BCerrarSesion.BackColor = Color.FromArgb(21, 128, 61);
-            BCerrarSesion.Cursor = Cursors.Hand;
-            BCerrarSesion.FlatAppearance.BorderSize = 0;
-            BCerrarSesion.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
-            BCerrarSesion.FlatAppearance.MouseOverBackColor = Color.FromArgb(22, 163, 74);
-            BCerrarSesion.FlatStyle = FlatStyle.Flat;
-            BCerrarSesion.Font = new Font("Segoe UI Semibold", 10F);
-            BCerrarSesion.ForeColor = Color.White;
-            BCerrarSesion.Location = new Point(1038, 16);
-            BCerrarSesion.Name = "BCerrarSesion";
-            BCerrarSesion.Size = new Size(140, 34);
-            BCerrarSesion.TabIndex = 2;
-            BCerrarSesion.Text = "Cerrar sesión";
-            BCerrarSesion.UseVisualStyleBackColor = false;
             // 
             // panelCard
             // 
@@ -612,8 +578,6 @@
 
         private Panel panel1;
         private Label LBienvenida;
-        private Label LRol;
-        private Button BCerrarSesion;
         private Panel panelCard;
         private TableLayoutPanel tlpRoot;
         private Panel pKpi1;

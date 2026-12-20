@@ -30,7 +30,6 @@ namespace DobleCinco_BarberanCastillo
             _rol = rol;
 
             Load += Home_Load;
-            BCerrarSesion.Click += BCerrarSesion_Click;
             BNuevaVenta.Click += BNuevaVenta_Click;
             BAgregarProducto.Click += BAgregarProducto_Click;
             BVerReportes.Click += BVerReportes_Click;
@@ -40,7 +39,6 @@ namespace DobleCinco_BarberanCastillo
         private void Home_Load(object? sender, EventArgs e)
         {
             LBienvenida.Text = $"Hola, {_nombre}";
-            LRol.Text = _rol;
 
             AplicarPermisos();
             ConfigurarGrillas();
@@ -270,10 +268,5 @@ namespace DobleCinco_BarberanCastillo
         private void BVerReportes_Click(object? sender, EventArgs e) => Abrir(new Reportes());
 
         private void BUsuarios_Click(object? sender, EventArgs e) => Abrir(new Usuarios());
-
-        private void BCerrarSesion_Click(object? sender, EventArgs e)
-        {
-            Close();
-        }
     }
 }

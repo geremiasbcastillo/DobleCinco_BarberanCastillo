@@ -1,207 +1,190 @@
-using Microsoft.VisualBasic.ApplicationServices;
-
 namespace DobleCinco_BarberanCastillo
 {
     public partial class FormMDI : Form
     {
-        private int perfilUsuario;
+        private readonly int perfilUsuario;
+
+        // Barra lateral
+        private Panel pnlSidebar, pnlTop, pnlBottom;
+        private FlowLayoutPanel pnlNav;
+        private TarjetaPerfil tarjeta;
+        private NavButton btnInicio, btnUsuarios, btnProductos, btnClientes, btnVentas,
+                          btnReportes, btnRepProductos, btnRepVentas, btnBackUp, btnCerrar;
 
         public FormMDI(int perfil)
         {
-            InitializeComponent();            menuStrip1.BackColor = Tema.Suave;
-            Tema.Aplicar(this);
+            InitializeComponent();
             perfilUsuario = perfil;
+            Tema.Aplicar(this);      // primero el tema general...
+            ConstruirSidebar();      // ...y luego la barra lateral con su propia paleta
         }
 
-        private void usuarioToolStripMenuItem_Click(object sender, EventArgs e)
+        // ------------------------------------------------------------------
+        //  Construccion de la barra lateral
+        // ------------------------------------------------------------------
+        private NavButton Crear(string texto, string glyph, EventHandler click)
         {
-            foreach (Form frm in this.MdiChildren)
+            var b = new NavButton
             {
-                if (frm is Usuarios)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
-            }
-            Usuarios user = new Usuarios();
-            user.MdiParent = this;
-            user.StartPosition = FormStartPosition.Manual;
-            user.Location = new Point(0, 0);
-            user.Show();
+                Text = texto,
+                Glyph = glyph,
+                Size = new Size(216, 48),
+                Margin = new Padding(0, 0, 0, 6)
+            };
+            b.Click += click;
+            return b;
         }
 
-        private void productosToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ConstruirSidebar()
         {
-            foreach (Form frm in this.MdiChildren)
+            pnlSidebar = new Panel { Dock = DockStyle.Left, Width = 240, BackColor = Paleta.Fondo };
+
+            // Zona central (items de navegacion)
+            pnlNav = new FlowLayoutPanel
             {
-                if (frm is Producto)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
-            }
-            Producto prd = new Producto();
-            prd.MdiParent = this;
-            prd.StartPosition = FormStartPosition.Manual;
-            prd.Location = new Point(0, 0);
-            prd.Show();
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                AutoScroll = false,
+                BackColor = Paleta.Fondo,
+                Padding = new Padding(12, 6, 12, 0)
+            };
+
+            btnUsuarios     = Crear("Usuarios",          "\uE716", (s, e) => Abrir(btnUsuarios,     () => new Usuarios()));
+            btnProductos    = Crear("Productos",         "\uE7B8", (s, e) => Abrir(btnProductos,    () => new Producto()));
+            btnClientes     = Crear("Clientes",          "\uE77B", (s, e) => Abrir(btnClientes,     () => new Clientes()));
+            btnVentas       = Crear("Ventas",            "\uE719", (s, e) => Abrir(btnVentas,       () => new Ventas()));
+            btnReportes     = Crear("Reportes",          "\uE9D2", (s, e) => Abrir(btnReportes,     () => new Reportes()));
+            btnRepProductos = Crear("Reporte Productos", "\uE9D2", (s, e) => Abrir(btnRepProductos, () => new ReporteProducto()));
+            btnRepVentas    = Crear("Reporte Ventas",    "\uE9D2", (s, e) => Abrir(btnRepVentas,    () => new ReporteVenta()));
+            btnBackUp       = Crear("Back Up",           "\uE753", (s, e) => Abrir(btnBackUp,       () => new BackUp()));
+
+            // Visibilidad segun perfil: 1 = Gerente, 2 = Administrador, 3 = Vendedor
+            btnUsuarios.Visible     = perfilUsuario == 1 || perfilUsuario == 2;
+            btnProductos.Visible    = perfilUsuario == 1 || perfilUsuario == 2;
+            btnClientes.Visible     = perfilUsuario == 2 || perfilUsuario == 3;
+            btnVentas.Visible       = perfilUsuario == 3;
+            btnReportes.Visible     = perfilUsuario == 1;
+            btnRepProductos.Visible = perfilUsuario == 2;
+            btnRepVentas.Visible    = perfilUsuario == 3;
+            btnBackUp.Visible       = perfilUsuario == 1;
+
+            pnlNav.Controls.AddRange(new Control[]
+            {
+                btnUsuarios, btnProductos, btnClientes, btnVentas,
+                btnReportes, btnRepProductos, btnRepVentas, btnBackUp
+            });
+
+            // Zona inferior (separador + cerrar sesion)
+            pnlBottom = new Panel { Dock = DockStyle.Bottom, Height = 76, BackColor = Paleta.Fondo };
+            pnlBottom.Paint += (s, e) =>
+            {
+                using var pen = new Pen(Paleta.Borde);
+                e.Graphics.DrawLine(pen, 12, 0, pnlBottom.Width - 12, 0);
+            };
+            btnCerrar = Crear("Cerrar Sesión", "\uE7E8", cerrarSesionToolStripMenuItem_Click);
+            btnCerrar.Location = new Point(12, 16);
+            pnlBottom.Controls.Add(btnCerrar);
+
+            // Zona superior (inicio + tarjeta de perfil)
+            pnlTop = new Panel { Dock = DockStyle.Top, Height = 246, BackColor = Paleta.Fondo };
+            btnInicio = Crear("Inicio", "\uE80F", (s, e) => AbrirHome());
+            btnInicio.Location = new Point(12, 14);
+            tarjeta = new TarjetaPerfil { Location = new Point(12, 76) };
+            pnlTop.Controls.Add(btnInicio);
+            pnlTop.Controls.Add(tarjeta);
+
+            // El orden importa para el docking: el Fill se agrega primero
+            pnlSidebar.Controls.Add(pnlNav);
+            pnlSidebar.Controls.Add(pnlBottom);
+            pnlSidebar.Controls.Add(pnlTop);
+            Controls.Add(pnlSidebar);
         }
 
-        private void ventasToolStripMenuItem_Click(object sender, EventArgs e)
+        // ------------------------------------------------------------------
+        //  Navegacion
+        // ------------------------------------------------------------------
+        private void MarcarActivo(NavButton activo)
         {
-            foreach (Form frm in this.MdiChildren)
-            {
-                if (frm is Ventas)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
-            }
-            Ventas vts = new Ventas();
-            vts.MdiParent = this;
-            vts.StartPosition = FormStartPosition.Manual;
-            vts.Location = new Point(0, 0);
-            vts.Show();
+            foreach (var b in pnlNav.Controls.OfType<NavButton>()) b.Activo = (b == activo);
+            btnInicio.Activo = (btnInicio == activo);
         }
 
-        private void clientesToolStripMenuItem_Click(object sender, EventArgs e)
+        /// <summary>Abre el formulario T dentro del MDI (cierra los demas) y resalta el boton.</summary>
+        private void Abrir<T>(NavButton origen, Func<T> crear) where T : Form
         {
-            foreach (Form frm in this.MdiChildren)
+            T existente = MdiChildren.OfType<T>().FirstOrDefault();
+
+            foreach (Form frm in MdiChildren)
+                if (frm != existente) frm.Close();
+
+            if (existente != null)
             {
-                if (frm is Clientes)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
+                existente.BringToFront();
+                existente.Focus();
             }
-            Clientes cli = new Clientes();
-            cli.MdiParent = this;
-            cli.StartPosition = FormStartPosition.Manual;
-            cli.Location = new Point(0, 0);
-            cli.Show();
+            else
+            {
+                T f = crear();
+                f.MdiParent = this;
+                f.StartPosition = FormStartPosition.Manual;
+                f.Location = new Point(0, 0);
+                f.Show();
+            }
+            MarcarActivo(origen);
         }
 
+        private void AbrirHome()
+        {
+            Home existente = MdiChildren.OfType<Home>().FirstOrDefault();
+
+            foreach (Form frm in MdiChildren)
+                if (frm != existente) frm.Close();
+
+            if (existente != null)
+            {
+                existente.BringToFront();
+                existente.Focus();
+            }
+            else
+            {
+                var u = Models.Sesion.UsuarioActual;
+                string nombre = u != null ? $"{u.Nombre} {u.Apellido}" : "";
+                Home home = new Home(nombre, NombreRol(perfilUsuario));
+                home.MdiParent = this;
+                home.FormBorderStyle = FormBorderStyle.None;
+                home.Dock = DockStyle.Fill;
+                home.Show();
+            }
+            MarcarActivo(btnInicio);
+        }
+
+        private static string NombreRol(int rol) => rol switch
+        {
+            1 => "Gerente",
+            2 => "Administrador",
+            3 => "Vendedor",
+            _ => "Desconocido"
+        };
+
+        // ------------------------------------------------------------------
+        //  Eventos
+        // ------------------------------------------------------------------
         private void FormMDI_Load(object sender, EventArgs e)
         {
             var u = Models.Sesion.UsuarioActual;
             if (u != null)
             {
-                TSTB_Nombre.Text = $"{u.Nombre} {u.Apellido}";
-                TSTB_Rol.Text = u.rol switch
-                {
-                    1 => "Gerente",
-                    2 => "Administrador",
-                    3 => "Vendedor",
-                    _ => "Desconocido"
-                };
+                tarjeta.Nombre = u.Nombre;
+                tarjeta.Apellido = u.Apellido;
+                tarjeta.Rol = NombreRol(u.rol);
             }
-
-            usuarioToolStripMenuItem.Visible = perfilUsuario == 1 || perfilUsuario == 2;
-            clientesToolStripMenuItem.Visible = perfilUsuario == 2 || perfilUsuario == 3; // Solo visible para Administrador (2) y Vendedor (3)
-            productosToolStripMenuItem.Visible = perfilUsuario == 2 || perfilUsuario == 1; // Solo habilita el men� si el perfil es 1 (gerente) o 2 (administrador)
-            ventasToolStripMenuItem.Visible = perfilUsuario == 3; // Habilita el men� si el perfil es 3 (vendedor)
-            ReportesToolStripMenuItem.Visible = perfilUsuario == 1; // Solo habilita el men� si el perfil es 1 (gerente)
-            RProductoToolStripMenuItem.Visible = perfilUsuario == 2; // Solo habilita el men� si el perfil es 2 (administrador)
-            RVentasToolStripMenuItem.Visible = perfilUsuario == 3; // Habilita el men� si el perfil es 3 (vendedor)
-            backUpToolStripMenuItem.Visible = perfilUsuario == 1; // Solo habilita el men� si el perfil es 1 (gerente)
-        
-        var inicio = new ToolStripMenuItem("Inicio");
-        inicio.Click += (s, ev) => AbrirHome();
-        menuStrip1.Items.Insert(0, inicio);
-
-        AbrirHome();
-        }
-
-        private void ReportesToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            foreach (Form frm in this.MdiChildren)
+            else
             {
-                if (frm is Reportes)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
+                tarjeta.Rol = NombreRol(perfilUsuario);
             }
-            Reportes rtes = new Reportes();
-            rtes.MdiParent = this;
-            rtes.StartPosition = FormStartPosition.Manual;
-            rtes.Location = new Point(0, 0);
-            rtes.Show();
-        }
 
-        private void RProductoToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            foreach (Form frm in this.MdiChildren)
-            {
-                if (frm is ReporteProducto)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
-            }
-            ReporteProducto rusr = new ReporteProducto();
-            rusr.MdiParent = this;
-            rusr.StartPosition = FormStartPosition.Manual;
-            rusr.Location = new Point(0, 0);
-            rusr.Show();
-        }
-
-        private void RVentasToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            foreach (Form frm in this.MdiChildren)
-            {
-                if (frm is ReporteVenta)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
-            }
-            ReporteVenta rvtas = new ReporteVenta();
-            rvtas.MdiParent = this;
-            rvtas.StartPosition = FormStartPosition.Manual;
-            rvtas.Location = new Point(0, 0);
-            rvtas.Show();
-        }
-
-        protected override void OnFormClosed(FormClosedEventArgs e)
-        {
-            base.OnFormClosed(e);
-            Application.Exit(); // Esto fuerza el cierre de toda la aplicaci�n
+            AbrirHome();
         }
 
         private void cerrarSesionToolStripMenuItem_Click(object sender, EventArgs e)
@@ -209,61 +192,12 @@ namespace DobleCinco_BarberanCastillo
             Login lgn = new Login();
             lgn.Show();
             this.Hide();
-
         }
 
-        private void AbrirHome()
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            foreach (Form frm in this.MdiChildren)
-            {
-                if (frm is Home)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
-            }
-
-            var u = Models.Sesion.UsuarioActual;
-            string nombre = u != null ? $"{u.Nombre} {u.Apellido}" : "";
-            string rol = perfilUsuario switch
-            {
-                1 => "Gerente",
-                2 => "Administrador",
-                3 => "Vendedor",
-                _ => "Desconocido"
-            };
-
-            Home home = new Home(nombre, rol);
-            home.MdiParent = this;
-            home.FormBorderStyle = FormBorderStyle.None;
-            home.Dock = DockStyle.Fill;
-            home.Show();
-        }
-        private void backUpToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            foreach (Form frm in this.MdiChildren)
-            {
-                if (frm is BackUp)
-                {
-                    frm.BringToFront();
-                    frm.Focus();
-                    return;
-                }
-                else
-                {
-                    frm.Close();
-                }
-            }
-            BackUp bup = new BackUp();
-            bup.MdiParent = this;
-            bup.StartPosition = FormStartPosition.Manual;
-            bup.Location = new Point(0, 0);
-            bup.Show();
+            base.OnFormClosed(e);
+            Application.Exit(); // Fuerza el cierre de toda la aplicación
         }
     }
 }
