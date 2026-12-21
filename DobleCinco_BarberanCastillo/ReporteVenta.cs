@@ -45,7 +45,6 @@ namespace DobleCinco_BarberanCastillo
         private void CargarDatos()
         {
             using var conn = new SqlConnection(connectionString);
-            // Selecciona solo las columnas que quieres mostrar y les pones alias para los headers
             string query = @"SELECT 
                         v.id_venta AS 'Nro Venta',
                         v.venta_fecha AS 'Fecha',
@@ -78,9 +77,6 @@ namespace DobleCinco_BarberanCastillo
             dgvVentas.Refresh();
         }
 
-        // Deja la columna del botón "Descargar" siempre al final de la grilla.
-        // Cada vez que se reasigna el DataSource, las columnas del DataTable se agregan
-        // después de las existentes, por eso se quita y se vuelve a agregar.
         private void AsegurarColumnaFactura()
         {
             if (dgvVentas.Columns.Contains("DescargarFactura"))
@@ -274,9 +270,6 @@ namespace DobleCinco_BarberanCastillo
 
         private void DescargarFacturaVenta(int idVenta, int idCliente)
         {
-            // Aquí deberías reutilizar tu lógica existente para generar/descargar la factura
-            // Por ejemplo, podrías mostrar el reporte o guardar el PDF
-            // Ejemplo: Mostrar un MessageBox (reemplaza por tu lógica real)
             MessageBox.Show($"Descargando factura para venta #{idVenta}", "Descargar Factura", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             DescargarFacturaPDF(idVenta, idCliente); // Llama a la función para descargar el PDF

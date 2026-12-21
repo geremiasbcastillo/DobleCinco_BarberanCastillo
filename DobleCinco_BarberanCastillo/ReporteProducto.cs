@@ -112,12 +112,9 @@ namespace DobleCinco_BarberanCastillo
             series.ChartType = SeriesChartType.Column; // Vuelve a poner Columnas
             series.IsValueShownAsLabel = true;
 
-            // =========================================================
-            // 7. AÑADE ESTA LÍNEA PARA ARREGLAR EL EJE X
-            // =========================================================
             series.IsXValueIndexed = true;
 
-            // 8. Usa el enlace de datos que ya tenías
+            // 7. Usa el enlace de datos que ya tenías
             series.Points.DataBind(dt.AsEnumerable(),
                                     "ProductoNombre",  // Columna para el eje X
                                     "TotalCantidad",   // Columna para el eje Y
@@ -191,7 +188,6 @@ namespace DobleCinco_BarberanCastillo
             CHProductosPorMonto.Titles.Clear();
             CHProductosPorMonto.ChartAreas[0].BackColor = Color.Transparent;
 
-            // Opcional: Limpiar ejes
             CHProductosPorMonto.ChartAreas[0].AxisX.MajorGrid.Enabled = false;
             CHProductosPorMonto.ChartAreas[0].AxisY.MajorGrid.Enabled = false;
             CHProductosPorMonto.ChartAreas[0].AxisX.Interval = 1;
@@ -204,10 +200,8 @@ namespace DobleCinco_BarberanCastillo
             Series series = new Series("Monto total vendido");
             series.IsValueShownAsLabel = true;
 
-            // Puedes elegir el tipo de gráfico que prefieras
-            series.ChartType = SeriesChartType.Column; // O SeriesChartType.Pie, etc.
+            series.ChartType = SeriesChartType.Column; 
 
-            // La corrección para el Eje X (si usas Columnas)
             if (series.ChartType == SeriesChartType.Column)
             {
                 series.IsXValueIndexed = true;
@@ -295,7 +289,7 @@ namespace DobleCinco_BarberanCastillo
         {
             filtrosAplicados = true;
 
-            // 2. Recargamos el gráfico que esté visible
+            // Recargamos el gráfico que esté visible
             ActualizarGraficoVisible();
         }
 
@@ -303,7 +297,7 @@ namespace DobleCinco_BarberanCastillo
         {
             filtrosAplicados = false;
 
-            // 2. Recarga el gráfico visible (ahora sin filtros)
+            // Recarga el gráfico visible (ahora sin filtros)
             ActualizarGraficoVisible();
         }
     }

@@ -276,7 +276,6 @@ namespace DobleCinco_BarberanCastillo
                 using var conn = new SqlConnection(connectionString);
                 conn.Open();
 
-                // imagen_producto es NOT NULL en la BD: se guarda vacía
                 using var cmd = new SqlCommand(@"
                     INSERT INTO producto
                         (descripcion_producto, nombre_producto, precio_producto, cantidad_producto, imagen_producto, id_estado, id_categoria)

@@ -28,10 +28,6 @@ namespace DobleCinco_BarberanCastillo
             _rol = rol;
 
             Load += Home_Load;
-            BNuevaVenta.Click += BNuevaVenta_Click;
-            BAgregarProducto.Click += BAgregarProducto_Click;
-            BVerReportes.Click += BVerReportes_Click;
-            BUsuarios.Click += BUsuarios_Click;
         }
 
         private void Home_Load(object? sender, EventArgs e)
@@ -63,8 +59,6 @@ namespace DobleCinco_BarberanCastillo
         {
             if (EsVendedor)
             {
-                BVerReportes.Visible = false;
-                BUsuarios.Visible = false;
                 pKpi4.Visible = false;
 
                 // La tarjeta de agotados ocupa el lugar de "Vendedor del mes"
@@ -240,20 +234,5 @@ namespace DobleCinco_BarberanCastillo
                     dgvStockBajo.Rows[idx].DefaultCellStyle.ForeColor = Color.FromArgb(220, 38, 38);
             }
         }
-
-        // ---------- Navegación ----------
-        private void Abrir(Form formulario)
-        {
-            formulario.ShowDialog(this);
-            RefrescarTodo();
-        }
-
-        private void BNuevaVenta_Click(object? sender, EventArgs e) => Abrir(new Ventas());
-
-        private void BAgregarProducto_Click(object? sender, EventArgs e) => Abrir(new Producto());
-
-        private void BVerReportes_Click(object? sender, EventArgs e) => Abrir(new Reportes());
-
-        private void BUsuarios_Click(object? sender, EventArgs e) => Abrir(new Usuarios());
     }
 }

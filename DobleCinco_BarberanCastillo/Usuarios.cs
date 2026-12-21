@@ -35,7 +35,7 @@ namespace DobleCinco_BarberanCastillo
         public Usuarios()
         {
             InitializeComponent();            Tema.Aplicar(this);
-            // Solo estetica: el combo de perfil ocupa todo el ancho y usa la misma fuente que los campos
+            // El combo de perfil ocupa todo el ancho y usa la misma fuente que los campos
             foreach (Control c in cuPerfil2.Controls)
             {
                 c.Dock = DockStyle.Fill;

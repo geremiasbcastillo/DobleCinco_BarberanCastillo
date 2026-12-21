@@ -28,7 +28,7 @@ namespace DobleCinco_BarberanCastillo
         private void BuscarCliente_Load(object sender, EventArgs e)
         {
             CargarProductos();
-            // Configurar el DataGridView para que no se puedan editar las celdas y se seleccione la fila completa
+            
             dgvClientes.ReadOnly = true;
             dgvClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvClientes.MultiSelect = false;
@@ -45,7 +45,7 @@ namespace DobleCinco_BarberanCastillo
                                         domicilio_cliente AS 'Domicilio',
                                         telefono_cliente AS 'Teléfono'
                                  FROM Cliente 
-                                 WHERE dni_cliente LIKE @filtro"; // Buscamos por descripción o por un ID de texto si lo tuvieras
+                                 WHERE dni_cliente LIKE @filtro"; 
 
                 try
                 {

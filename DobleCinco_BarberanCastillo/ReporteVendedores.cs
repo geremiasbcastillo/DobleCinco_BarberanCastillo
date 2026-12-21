@@ -61,7 +61,6 @@ namespace DobleCinco_BarberanCastillo
                 {
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        // El manejo de parámetros es idéntico
                         if (fechaDesde.HasValue)
                             cmd.Parameters.AddWithValue("@FechaDesde", fechaDesde.Value);
                         else
@@ -89,7 +88,6 @@ namespace DobleCinco_BarberanCastillo
             CHVendedores.Titles.Clear();
             CHVendedores.ChartAreas[0].BackColor = Color.Transparent;
 
-            // Opcional: Limpiar ejes
             CHVendedores.ChartAreas[0].AxisX.MajorGrid.Enabled = false;
             CHVendedores.ChartAreas[0].AxisY.MajorGrid.Enabled = false;
             CHVendedores.ChartAreas[0].AxisX.Interval = 1;
@@ -104,7 +102,7 @@ namespace DobleCinco_BarberanCastillo
             series.ChartType = SeriesChartType.Column;
             series.IsXValueIndexed = true; // La corrección para el Eje X
 
-            // 6. Enlazar los datos (¡CAMBIAN LOS NOMBRES DE COLUMNAS!)
+            // 6. Enlazar los datos 
             series.Points.DataBind(dt.AsEnumerable(),
                                     "VendedorNombre",      // Columna para el eje X
                                     "TotalVendidoMonto",   // Columna para el eje Y
@@ -118,7 +116,7 @@ namespace DobleCinco_BarberanCastillo
         {
             filtrosAplicados = true;
 
-            // 2. Recargamos el gráfico que esté visible
+            //Recargamos el gráfico que esté visible
             ActualizarGraficoVisible();
         }
 

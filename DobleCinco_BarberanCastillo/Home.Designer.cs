@@ -2,15 +2,8 @@ namespace DobleCinco_BarberanCastillo
 {
     partial class Home
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@ namespace DobleCinco_BarberanCastillo
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
@@ -58,11 +47,6 @@ namespace DobleCinco_BarberanCastillo
             LKpi5Titulo = new Label();
             LKpi5Valor = new Label();
             LKpi5Detalle = new Label();
-            LAccesos = new Label();
-            BNuevaVenta = new Button();
-            BAgregarProducto = new Button();
-            BVerReportes = new Button();
-            BUsuarios = new Button();
             LUltimasVentas = new Label();
             LStockBajo = new Label();
             dgvUltimasVentas = new DataGridView();
@@ -123,28 +107,20 @@ namespace DobleCinco_BarberanCastillo
             tlpRoot.Controls.Add(pKpi3, 2, 0);
             tlpRoot.Controls.Add(pKpi4, 3, 0);
             tlpRoot.Controls.Add(pKpi5, 4, 0);
-            tlpRoot.Controls.Add(LAccesos, 0, 1);
-            tlpRoot.Controls.Add(BNuevaVenta, 0, 2);
-            tlpRoot.Controls.Add(BAgregarProducto, 1, 2);
-            tlpRoot.Controls.Add(BVerReportes, 2, 2);
-            tlpRoot.Controls.Add(BUsuarios, 3, 2);
-            tlpRoot.Controls.Add(LUltimasVentas, 0, 3);
-            tlpRoot.Controls.Add(LStockBajo, 3, 3);
-            tlpRoot.Controls.Add(dgvUltimasVentas, 0, 4);
-            tlpRoot.Controls.Add(dgvStockBajo, 3, 4);
+            tlpRoot.Controls.Add(LUltimasVentas, 0, 1);
+            tlpRoot.Controls.Add(LStockBajo, 3, 1);
+            tlpRoot.Controls.Add(dgvUltimasVentas, 0, 2);
+            tlpRoot.Controls.Add(dgvStockBajo, 3, 2);
             tlpRoot.Dock = DockStyle.Fill;
             tlpRoot.Location = new Point(0, 0);
             tlpRoot.Name = "tlpRoot";
             tlpRoot.Padding = new Padding(24, 20, 24, 24);
-            tlpRoot.RowCount = 5;
+            tlpRoot.RowCount = 3;
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
-            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpRoot.Size = new Size(1200, 704);
             tlpRoot.TabIndex = 0;
-            tlpRoot.SetColumnSpan(LAccesos, 5);
             tlpRoot.SetColumnSpan(LUltimasVentas, 3);
             tlpRoot.SetColumnSpan(dgvUltimasVentas, 3);
             tlpRoot.SetColumnSpan(LStockBajo, 2);
@@ -360,85 +336,6 @@ namespace DobleCinco_BarberanCastillo
             LKpi5Detalle.TabIndex = 2;
             LKpi5Detalle.Text = "Sin stock";
             // 
-            // LAccesos
-            // 
-            LAccesos.Dock = DockStyle.Fill;
-            LAccesos.Font = new Font("Segoe UI Semibold", 12F);
-            LAccesos.ForeColor = Color.FromArgb(20, 83, 45);
-            LAccesos.Margin = new Padding(0, 0, 0, 6);
-            LAccesos.Name = "LAccesos";
-            LAccesos.TabIndex = 1;
-            LAccesos.Text = "Accesos rápidos";
-            LAccesos.TextAlign = ContentAlignment.BottomLeft;
-            // 
-            // BNuevaVenta
-            // 
-            BNuevaVenta.BackColor = Color.FromArgb(22, 163, 74);
-            BNuevaVenta.Cursor = Cursors.Hand;
-            BNuevaVenta.Dock = DockStyle.Fill;
-            BNuevaVenta.FlatAppearance.BorderSize = 0;
-            BNuevaVenta.FlatAppearance.MouseDownBackColor = Color.FromArgb(21, 128, 61);
-            BNuevaVenta.FlatAppearance.MouseOverBackColor = Color.FromArgb(21, 128, 61);
-            BNuevaVenta.FlatStyle = FlatStyle.Flat;
-            BNuevaVenta.Font = new Font("Segoe UI Semibold", 10.5F);
-            BNuevaVenta.ForeColor = Color.White;
-            BNuevaVenta.Margin = new Padding(0, 4, 16, 4);
-            BNuevaVenta.Name = "BNuevaVenta";
-            BNuevaVenta.TabIndex = 2;
-            BNuevaVenta.Text = "Nueva venta";
-            BNuevaVenta.UseVisualStyleBackColor = false;
-            // 
-            // BAgregarProducto
-            // 
-            BAgregarProducto.BackColor = Color.FromArgb(229, 231, 235);
-            BAgregarProducto.Cursor = Cursors.Hand;
-            BAgregarProducto.Dock = DockStyle.Fill;
-            BAgregarProducto.FlatAppearance.BorderSize = 0;
-            BAgregarProducto.FlatAppearance.MouseDownBackColor = Color.FromArgb(209, 213, 219);
-            BAgregarProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
-            BAgregarProducto.FlatStyle = FlatStyle.Flat;
-            BAgregarProducto.Font = new Font("Segoe UI Semibold", 10.5F);
-            BAgregarProducto.ForeColor = Color.FromArgb(31, 41, 55);
-            BAgregarProducto.Margin = new Padding(0, 4, 16, 4);
-            BAgregarProducto.Name = "BAgregarProducto";
-            BAgregarProducto.TabIndex = 3;
-            BAgregarProducto.Text = "Agregar producto";
-            BAgregarProducto.UseVisualStyleBackColor = false;
-            // 
-            // BVerReportes
-            // 
-            BVerReportes.BackColor = Color.FromArgb(229, 231, 235);
-            BVerReportes.Cursor = Cursors.Hand;
-            BVerReportes.Dock = DockStyle.Fill;
-            BVerReportes.FlatAppearance.BorderSize = 0;
-            BVerReportes.FlatAppearance.MouseDownBackColor = Color.FromArgb(209, 213, 219);
-            BVerReportes.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
-            BVerReportes.FlatStyle = FlatStyle.Flat;
-            BVerReportes.Font = new Font("Segoe UI Semibold", 10.5F);
-            BVerReportes.ForeColor = Color.FromArgb(31, 41, 55);
-            BVerReportes.Margin = new Padding(0, 4, 16, 4);
-            BVerReportes.Name = "BVerReportes";
-            BVerReportes.TabIndex = 4;
-            BVerReportes.Text = "Ver reportes";
-            BVerReportes.UseVisualStyleBackColor = false;
-            // 
-            // BUsuarios
-            // 
-            BUsuarios.BackColor = Color.FromArgb(229, 231, 235);
-            BUsuarios.Cursor = Cursors.Hand;
-            BUsuarios.Dock = DockStyle.Fill;
-            BUsuarios.FlatAppearance.BorderSize = 0;
-            BUsuarios.FlatAppearance.MouseDownBackColor = Color.FromArgb(209, 213, 219);
-            BUsuarios.FlatAppearance.MouseOverBackColor = Color.FromArgb(209, 213, 219);
-            BUsuarios.FlatStyle = FlatStyle.Flat;
-            BUsuarios.Font = new Font("Segoe UI Semibold", 10.5F);
-            BUsuarios.ForeColor = Color.FromArgb(31, 41, 55);
-            BUsuarios.Margin = new Padding(0, 4, 16, 4);
-            BUsuarios.Name = "BUsuarios";
-            BUsuarios.TabIndex = 5;
-            BUsuarios.Text = "Gestionar usuarios";
-            BUsuarios.UseVisualStyleBackColor = false;
-            // 
             // LUltimasVentas
             // 
             LUltimasVentas.Dock = DockStyle.Fill;
@@ -604,11 +501,6 @@ namespace DobleCinco_BarberanCastillo
         private Label LKpi5Titulo;
         private Label LKpi5Valor;
         private Label LKpi5Detalle;
-        private Label LAccesos;
-        private Button BNuevaVenta;
-        private Button BAgregarProducto;
-        private Button BVerReportes;
-        private Button BUsuarios;
         private Label LUltimasVentas;
         private Label LStockBajo;
         private DataGridView dgvUltimasVentas;
