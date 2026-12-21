@@ -14,9 +14,8 @@ namespace DobleCinco_BarberanCastillo
 
         private const int UMBRAL_STOCK_BAJO = 5;
 
-        // AJUSTAR: nombres de columna que no pude ver en tu código
-        private const string COL_FECHA_VENTA = "v.venta_fecha";        // fecha de la tabla venta
-        private const string COL_ID_VENTA = "v.id_venta";               // PK de venta
+        private const string COL_FECHA_VENTA = "v.venta_fecha";        
+        private const string COL_ID_VENTA = "v.id_venta";               
         private const string TABLA_USUARIOS = "usuario";
         private const string COL_NOMBRE_USUARIO = "(u.nombre_usuario + ' ' + u.apellido_usuario)";
         private int IdUsuarioActual => Models.Sesion.UsuarioActual?.Id ?? 0;

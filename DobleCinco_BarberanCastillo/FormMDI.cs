@@ -15,13 +15,11 @@ namespace DobleCinco_BarberanCastillo
         {
             InitializeComponent();
             perfilUsuario = perfil;
-            Tema.Aplicar(this);      // primero el tema general...
-            ConstruirSidebar();      // ...y luego la barra lateral con su propia paleta
+            Tema.Aplicar(this);      
+            ConstruirSidebar();      
         }
 
-        // ------------------------------------------------------------------
         //  Construccion de la barra lateral
-        // ------------------------------------------------------------------
         private NavButton Crear(string texto, string glyph, EventHandler click)
         {
             var b = new NavButton
@@ -101,16 +99,14 @@ namespace DobleCinco_BarberanCastillo
             Controls.Add(pnlSidebar);
         }
 
-        // ------------------------------------------------------------------
         //  Navegacion
-        // ------------------------------------------------------------------
         private void MarcarActivo(NavButton activo)
         {
             foreach (var b in pnlNav.Controls.OfType<NavButton>()) b.Activo = (b == activo);
             btnInicio.Activo = (btnInicio == activo);
         }
 
-        /// <summary>Abre el formulario T dentro del MDI (cierra los demas) y resalta el boton.</summary>
+        /// Abre el formulario T dentro del MDI (cierra los demas) 
         private void Abrir<T>(NavButton origen, Func<T> crear) where T : Form
         {
             T existente = MdiChildren.OfType<T>().FirstOrDefault();
@@ -167,9 +163,7 @@ namespace DobleCinco_BarberanCastillo
             _ => "Desconocido"
         };
 
-        // ------------------------------------------------------------------
         //  Eventos
-        // ------------------------------------------------------------------
         private void FormMDI_Load(object sender, EventArgs e)
         {
             var u = Models.Sesion.UsuarioActual;

@@ -15,14 +15,6 @@ namespace DobleCinco_BarberanCastillo
 {
     public partial class Login : Form
     {
-        // string connectionString = "Server=localhost\\SQLEXPRESS;Database=doble_cinco;integrated security = true;";
-
-
-
-        // Accessing an appSetting
-
-
-        // Accessing a connection string
         string connectionString = ConfigurationManager.ConnectionStrings["doble_cinco"].ConnectionString;
 
         SqlCommand cmd;
@@ -33,7 +25,8 @@ namespace DobleCinco_BarberanCastillo
 
         public Login()
         {
-            InitializeComponent();            Tema.Aplicar(this);
+            InitializeComponent();      
+            Tema.Aplicar(this);
         }
 
         private void BInicio_Click(object sender, EventArgs e)
@@ -64,7 +57,7 @@ namespace DobleCinco_BarberanCastillo
                         rol = Convert.ToInt32(dr["id_perfil"])
                     };
 
-                    int idPerfil = Convert.ToInt32(dr["id_perfil"]); // Asegúrate de que la consulta traiga este campo
+                    int idPerfil = Convert.ToInt32(dr["id_perfil"]); 
                     FormMDI mainForm = new FormMDI(idPerfil);
                     mainForm.Show();
                     this.Hide();
