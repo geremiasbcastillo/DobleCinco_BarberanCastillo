@@ -35,23 +35,29 @@ namespace DobleCinco_BarberanCastillo
                 var dt = new DataTable();
                 da.Fill(dt);
 
-                // Combo del filtro
-                comboBox1.DisplayMember = "nombre_categoria";
-                comboBox1.ValueMember = "id_categoria";
-                comboBox1.DataSource = dt;
-                comboBox1.SelectedIndex = -1;
-
-                // Combo del formulario: usa una copia para que no se muevan juntos
+                // Combo del formulario: usa solo las categorías reales
                 CBCategoria.DisplayMember = "nombre_categoria";
                 CBCategoria.ValueMember = "id_categoria";
                 CBCategoria.DataSource = dt.Copy();
                 CBCategoria.SelectedIndex = -1;
+
+                // Combo del filtro: agrega "Todas" (id = 0) al principio para poder limpiar sin bug de DataSource
+                var filaTodas = dt.NewRow();
+                filaTodas["id_categoria"] = 0;
+                filaTodas["nombre_categoria"] = "Todas";
+                dt.Rows.InsertAt(filaTodas, 0);
+
+                comboBox1.DisplayMember = "nombre_categoria";
+                comboBox1.ValueMember = "id_categoria";
+                comboBox1.DataSource = dt;
+                comboBox1.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al cargar categorías: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
+            CBStockEstado.SelectedIndex = 0;
             CargarProductos();
             EstadoInicial();
         }
@@ -60,8 +66,8 @@ namespace DobleCinco_BarberanCastillo
         private void CargarProductos()
         {
             string nombreFiltro = textBox1.Text.Trim();
-            int stockFiltro = (int)numericUpDown1.Value;
-            int categoriaFiltro = comboBox1.SelectedValue != null ? Convert.ToInt32(comboBox1.SelectedValue) : 0;
+            int categoriaFiltro = (comboBox1.SelectedIndex > 0 && comboBox1.SelectedValue != null && int.TryParse(comboBox1.SelectedValue.ToString(), out int cat)) ? cat : 0;
+            int nivelStockFiltro = CBStockEstado.SelectedIndex; // 0: Todos, 1: Sin stock (0), 2: Bajo (1-5), 3: Normal (>5)
 
             var sql = new StringBuilder(@"
                 SELECT p.id_producto, p.nombre_producto, p.descripcion_producto,
@@ -78,15 +84,24 @@ namespace DobleCinco_BarberanCastillo
                 sql.Append(" AND p.nombre_producto LIKE @Nombre");
                 cmd.Parameters.AddWithValue("@Nombre", "%" + nombreFiltro + "%");
             }
-            if (stockFiltro > 0)
-            {
-                sql.Append(" AND p.cantidad_producto >= @Stock");
-                cmd.Parameters.AddWithValue("@Stock", stockFiltro);
-            }
             if (categoriaFiltro > 0)
             {
                 sql.Append(" AND p.id_categoria = @Categoria");
                 cmd.Parameters.AddWithValue("@Categoria", categoriaFiltro);
+            }
+            switch (nivelStockFiltro)
+            {
+                case 1: // Sin stock (0)
+                    sql.Append(" AND p.cantidad_producto = 0");
+                    break;
+                case 2: // Stock bajo (1 a 5)
+                    sql.Append(" AND p.cantidad_producto > 0 AND p.cantidad_producto <= @UmbralStock");
+                    cmd.Parameters.AddWithValue("@UmbralStock", UMBRAL_STOCK_BAJO);
+                    break;
+                case 3: // Stock normal (> 5)
+                    sql.Append(" AND p.cantidad_producto > @UmbralStock");
+                    cmd.Parameters.AddWithValue("@UmbralStock", UMBRAL_STOCK_BAJO);
+                    break;
             }
             sql.Append(" ORDER BY p.id_producto");
 
@@ -423,8 +438,8 @@ namespace DobleCinco_BarberanCastillo
         private void BLimpiar_Click(object sender, EventArgs e)
         {
             textBox1.Clear();
-            numericUpDown1.Value = 0;
-            comboBox1.SelectedIndex = -1;
+            if (comboBox1.Items.Count > 0) comboBox1.SelectedIndex = 0;
+            CBStockEstado.SelectedIndex = 0;
             CargarProductos();
             if (accionActual == "")
             {

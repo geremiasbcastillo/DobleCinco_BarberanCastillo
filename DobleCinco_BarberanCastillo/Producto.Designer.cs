@@ -49,12 +49,12 @@ namespace DobleCinco_BarberanCastillo
             LVenta = new Label();
             TBDescripcion = new TextBox();
             LDescripcion = new Label();
-            numericUpDown1 = new NumericUpDown();
             BLimpiar = new Button();
             button1 = new Button();
             comboBox1 = new ComboBox();
+            CBStockEstado = new ComboBox();
+            LStockEstado = new Label();
             label3 = new Label();
-            label2 = new Label();
             label4 = new Label();
             textBox1 = new TextBox();
             LBusqueda = new Label();
@@ -62,7 +62,6 @@ namespace DobleCinco_BarberanCastillo
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -199,12 +198,12 @@ namespace DobleCinco_BarberanCastillo
             panel1.Controls.Add(LVenta);
             panel1.Controls.Add(TBDescripcion);
             panel1.Controls.Add(LDescripcion);
-            panel1.Controls.Add(numericUpDown1);
             panel1.Controls.Add(BLimpiar);
             panel1.Controls.Add(button1);
             panel1.Controls.Add(comboBox1);
+            panel1.Controls.Add(CBStockEstado);
+            panel1.Controls.Add(LStockEstado);
             panel1.Controls.Add(label3);
-            panel1.Controls.Add(label2);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(textBox1);
             panel1.Controls.Add(LBusqueda);
@@ -248,35 +247,12 @@ namespace DobleCinco_BarberanCastillo
             textBox1.Size = new Size(210, 27);
             textBox1.TabIndex = 1;
             // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9.5F);
-            label2.ForeColor = Color.FromArgb(107, 114, 128);
-            label2.Location = new Point(252, 50);
-            label2.Name = "label2";
-            label2.Size = new Size(38, 19);
-            label2.TabIndex = 42;
-            label2.Text = "Stock";
-            // 
-            // numericUpDown1
-            // 
-            numericUpDown1.BackColor = Color.FromArgb(249, 250, 251);
-            numericUpDown1.BorderStyle = BorderStyle.FixedSingle;
-            numericUpDown1.Font = new Font("Segoe UI", 11F);
-            numericUpDown1.ForeColor = Color.FromArgb(31, 41, 55);
-            numericUpDown1.Location = new Point(254, 72);
-            numericUpDown1.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(160, 27);
-            numericUpDown1.TabIndex = 2;
-            // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9.5F);
             label3.ForeColor = Color.FromArgb(107, 114, 128);
-            label3.Location = new Point(432, 50);
+            label3.Location = new Point(252, 50);
             label3.Name = "label3";
             label3.Size = new Size(61, 19);
             label3.TabIndex = 43;
@@ -290,10 +266,35 @@ namespace DobleCinco_BarberanCastillo
             comboBox1.Font = new Font("Segoe UI", 11F);
             comboBox1.ForeColor = Color.FromArgb(31, 41, 55);
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(434, 72);
+            comboBox1.Location = new Point(254, 72);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(170, 28);
-            comboBox1.TabIndex = 3;
+            comboBox1.TabIndex = 2;
+            // 
+            // LStockEstado
+            // 
+            LStockEstado.AutoSize = true;
+            LStockEstado.Font = new Font("Segoe UI", 9.5F);
+            LStockEstado.ForeColor = Color.FromArgb(107, 114, 128);
+            LStockEstado.Location = new Point(442, 50);
+            LStockEstado.Name = "LStockEstado";
+            LStockEstado.Size = new Size(92, 19);
+            LStockEstado.TabIndex = 44;
+            LStockEstado.Text = "Nivel de stock";
+            // 
+            // CBStockEstado
+            // 
+            CBStockEstado.BackColor = Color.FromArgb(249, 250, 251);
+            CBStockEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+            CBStockEstado.FlatStyle = FlatStyle.Flat;
+            CBStockEstado.Font = new Font("Segoe UI", 11F);
+            CBStockEstado.ForeColor = Color.FromArgb(31, 41, 55);
+            CBStockEstado.FormattingEnabled = true;
+            CBStockEstado.Items.AddRange(new object[] { "Todos", "Sin stock (0)", "Stock bajo (1 a 5)", "Stock normal (> 5)" });
+            CBStockEstado.Location = new Point(444, 72);
+            CBStockEstado.Name = "CBStockEstado";
+            CBStockEstado.Size = new Size(180, 28);
+            CBStockEstado.TabIndex = 3;
             // 
             // button1 (Buscar)
             // 
@@ -305,7 +306,7 @@ namespace DobleCinco_BarberanCastillo
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI Semibold", 10F);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(626, 70);
+            button1.Location = new Point(646, 70);
             button1.Name = "button1";
             button1.Size = new Size(120, 32);
             button1.TabIndex = 4;
@@ -323,7 +324,7 @@ namespace DobleCinco_BarberanCastillo
             BLimpiar.FlatStyle = FlatStyle.Flat;
             BLimpiar.Font = new Font("Segoe UI Semibold", 10F);
             BLimpiar.ForeColor = Color.FromArgb(31, 41, 55);
-            BLimpiar.Location = new Point(756, 70);
+            BLimpiar.Location = new Point(776, 70);
             BLimpiar.Name = "BLimpiar";
             BLimpiar.Size = new Size(140, 32);
             BLimpiar.TabIndex = 5;
@@ -588,7 +589,6 @@ namespace DobleCinco_BarberanCastillo
             panel5.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
             ResumeLayout(false);
         }
 
@@ -616,10 +616,10 @@ namespace DobleCinco_BarberanCastillo
         private Label LVenta;
         private TextBox TBDescripcion;
         private Label LDescripcion;
-        private NumericUpDown numericUpDown1;
         private ComboBox comboBox1;
+        private ComboBox CBStockEstado;
+        private Label LStockEstado;
         private Label label3;
-        private Label label2;
         private Label label4;
         private TextBox textBox1;
         private Label LBusqueda;

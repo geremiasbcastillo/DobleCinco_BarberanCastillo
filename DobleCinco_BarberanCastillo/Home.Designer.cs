@@ -34,8 +34,6 @@ namespace DobleCinco_BarberanCastillo
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             panel1 = new Panel();
             LBienvenida = new Label();
             panelCard = new Panel();
@@ -69,8 +67,6 @@ namespace DobleCinco_BarberanCastillo
             LStockBajo = new Label();
             dgvUltimasVentas = new DataGridView();
             dgvStockBajo = new DataGridView();
-            LGrafico = new Label();
-            CHVentas7Dias = new System.Windows.Forms.DataVisualization.Charting.Chart();
             panel1.SuspendLayout();
             panelCard.SuspendLayout();
             tlpRoot.SuspendLayout();
@@ -81,7 +77,6 @@ namespace DobleCinco_BarberanCastillo
             pKpi5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvUltimasVentas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvStockBajo).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)CHVentas7Dias).BeginInit();
             SuspendLayout();
             // 
             // panel1 (header)
@@ -137,20 +132,16 @@ namespace DobleCinco_BarberanCastillo
             tlpRoot.Controls.Add(LStockBajo, 3, 3);
             tlpRoot.Controls.Add(dgvUltimasVentas, 0, 4);
             tlpRoot.Controls.Add(dgvStockBajo, 3, 4);
-            tlpRoot.Controls.Add(LGrafico, 0, 5);
-            tlpRoot.Controls.Add(CHVentas7Dias, 0, 6);
             tlpRoot.Dock = DockStyle.Fill;
             tlpRoot.Location = new Point(0, 0);
             tlpRoot.Name = "tlpRoot";
             tlpRoot.Padding = new Padding(24, 20, 24, 24);
-            tlpRoot.RowCount = 7;
+            tlpRoot.RowCount = 5;
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpRoot.Size = new Size(1200, 704);
             tlpRoot.TabIndex = 0;
             tlpRoot.SetColumnSpan(LAccesos, 5);
@@ -158,8 +149,6 @@ namespace DobleCinco_BarberanCastillo
             tlpRoot.SetColumnSpan(dgvUltimasVentas, 3);
             tlpRoot.SetColumnSpan(LStockBajo, 2);
             tlpRoot.SetColumnSpan(dgvStockBajo, 2);
-            tlpRoot.SetColumnSpan(LGrafico, 5);
-            tlpRoot.SetColumnSpan(CHVentas7Dias, 5);
             // 
             // pKpi1
             // 
@@ -562,42 +551,6 @@ namespace DobleCinco_BarberanCastillo
             dgvStockBajo.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvStockBajo.TabIndex = 9;
             // 
-            // LGrafico
-            // 
-            LGrafico.Dock = DockStyle.Fill;
-            LGrafico.Font = new Font("Segoe UI Semibold", 12F);
-            LGrafico.ForeColor = Color.FromArgb(20, 83, 45);
-            LGrafico.Margin = new Padding(0, 0, 0, 6);
-            LGrafico.Name = "LGrafico";
-            LGrafico.TabIndex = 10;
-            LGrafico.Text = "Ventas de los últimos 7 días";
-            LGrafico.TextAlign = ContentAlignment.BottomLeft;
-            // 
-            // CHVentas7Dias
-            // 
-            CHVentas7Dias.BackColor = Color.White;
-            CHVentas7Dias.BorderlineColor = Color.Transparent;
-            chartArea1.AxisX.LabelStyle.Font = new Font("Segoe UI", 9F);
-            chartArea1.AxisX.LabelStyle.ForeColor = Color.FromArgb(75, 85, 99);
-            chartArea1.AxisX.LineColor = Color.FromArgb(209, 213, 219);
-            chartArea1.AxisX.MajorGrid.Enabled = false;
-            chartArea1.AxisY.LabelStyle.Font = new Font("Segoe UI", 9F);
-            chartArea1.AxisY.LabelStyle.ForeColor = Color.FromArgb(75, 85, 99);
-            chartArea1.AxisY.LineColor = Color.FromArgb(209, 213, 219);
-            chartArea1.AxisY.MajorGrid.LineColor = Color.FromArgb(229, 231, 235);
-            chartArea1.Name = "ChartArea1";
-            CHVentas7Dias.ChartAreas.Add(chartArea1);
-            CHVentas7Dias.Dock = DockStyle.Fill;
-            CHVentas7Dias.Margin = new Padding(0);
-            CHVentas7Dias.Name = "CHVentas7Dias";
-            CHVentas7Dias.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.SeaGreen;
-            series1.ChartArea = "ChartArea1";
-            series1.Color = Color.FromArgb(22, 163, 74);
-            series1.Name = "Series1";
-            CHVentas7Dias.Series.Add(series1);
-            CHVentas7Dias.TabIndex = 11;
-            CHVentas7Dias.Text = "chart1";
-            // 
             // Home
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -622,7 +575,6 @@ namespace DobleCinco_BarberanCastillo
             pKpi5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvUltimasVentas).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvStockBajo).EndInit();
-            ((System.ComponentModel.ISupportInitialize)CHVentas7Dias).EndInit();
             ResumeLayout(false);
         }
 
@@ -661,7 +613,5 @@ namespace DobleCinco_BarberanCastillo
         private Label LStockBajo;
         private DataGridView dgvUltimasVentas;
         private DataGridView dgvStockBajo;
-        private Label LGrafico;
-        private System.Windows.Forms.DataVisualization.Charting.Chart CHVentas7Dias;
     }
 }

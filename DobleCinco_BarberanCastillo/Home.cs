@@ -1,7 +1,6 @@
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Globalization;
-using System.Windows.Forms.DataVisualization.Charting;
 
 namespace DobleCinco_BarberanCastillo
 {
@@ -52,7 +51,6 @@ namespace DobleCinco_BarberanCastillo
                 CargarResumen();
                 CargarUltimasVentas();
                 CargarStockBajo();
-                CargarGrafico();
             }
             catch (Exception ex)
             {
@@ -241,43 +239,6 @@ namespace DobleCinco_BarberanCastillo
                 // Los agotados (stock 0) se resaltan en rojo
                 if (Convert.ToInt32(r.GetValue(1)) <= 0)
                     dgvStockBajo.Rows[idx].DefaultCellStyle.ForeColor = Color.FromArgb(220, 38, 38);
-            }
-        }
-
-        private void CargarGrafico()
-        {
-            Series serie = CHVentas7Dias.Series[0];
-            serie.Points.Clear();
-            serie.ChartType = SeriesChartType.Column;
-            serie.IsValueShownAsLabel = true;
-            serie.IsVisibleInLegend = false;
-
-            string filtroUsr = EsVendedor ? " AND v.id_usuarios = @usr" : "";
-            string sql = $@"
-                SELECT CAST({COL_FECHA_VENTA} AS date) AS dia,
-                       SUM(d.cantidad_detalle * d.precio_detalle)
-                FROM venta v
-                INNER JOIN detalle_ventas d ON d.id_ventas = {COL_ID_VENTA}
-                WHERE CAST({COL_FECHA_VENTA} AS date) >= DATEADD(day, -6, CAST(GETDATE() AS date)) {filtroUsr}
-                GROUP BY CAST({COL_FECHA_VENTA} AS date)";
-
-            var montos = new Dictionary<DateTime, decimal>();
-            using (var conn = new SqlConnection(_cs))
-            {
-                conn.Open();
-                using var cmd = new SqlCommand(sql, conn);
-                if (EsVendedor) cmd.Parameters.AddWithValue("@usr", IdUsuarioActual);
-                using var r = cmd.ExecuteReader();
-                while (r.Read())
-                    montos[Convert.ToDateTime(r.GetValue(0)).Date] = Convert.ToDecimal(r.GetValue(1));
-            }
-
-            // Una barra por día, incluso los días sin ventas (valor 0)
-            for (int i = 6; i >= 0; i--)
-            {
-                DateTime dia = DateTime.Today.AddDays(-i);
-                montos.TryGetValue(dia, out decimal monto);
-                serie.Points.AddXY(dia.ToString("dd/MM"), monto);
             }
         }
 
